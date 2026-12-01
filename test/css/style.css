@@ -1067,10 +1067,10 @@ input, textarea { caret-color: var(--go); }
 .donate__act.is-failed .donate__fallback { display: inline-flex; }
 .btn--donate { background: var(--led-2); color: #fff; }
 .btn--donate:hover { box-shadow: 0 0 0 6px rgba(255, 59, 141, .16), 0 0 32px rgba(255, 59, 141, .4); }
-@media (min-width: 820px) {
-  .donate { grid-template-columns: 1.2fr minmax(300px, 360px); align-items: start; }
-  .donate__text { position: sticky; top: 96px; }
-}
+@media (min-width: 820px) { .donate { grid-template-columns: 1.2fr minmax(300px, 360px); } }
+/* компактна форма: без галереї та англійського опису з кабінету PayPal */
+.donate__pp [id^="carousel-container-"], .donate__pp #desc-label { display: none !important; }
+.donate__pp [id$="-wrapper"], .donate__pp form { margin: 0 !important; }
 @media (prefers-reduced-motion: reduce) {
   .hero__donate::before, .donate__tag::before, .menu__donate::before, .donate.is-flash { animation: none; }
 }
