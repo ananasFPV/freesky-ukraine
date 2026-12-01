@@ -1050,6 +1050,7 @@ input, textarea { caret-color: var(--go); }
 }
 .donate.is-flash { animation: pp-flash 1.4s var(--ease); }
 @keyframes pp-flash { 0%, 100% { box-shadow: 0 0 36px rgba(255, 59, 141, .12); } 30% { box-shadow: 0 0 0 4px rgba(255, 59, 141, .35), 0 0 60px rgba(255, 59, 141, .45); } }
+.donate { scroll-margin-top: 84px; }
 .donate h2 { margin-bottom: .35em; }
 .donate p { margin: 0; color: #c3cbd8; }
 .donate .donate__tag {

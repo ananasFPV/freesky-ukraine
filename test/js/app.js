@@ -785,11 +785,11 @@
     var d = document.querySelector('.view:not([hidden]) .donate');
     if (!d) return;
     d.classList.add('on');
-    d.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+    d.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
     // якщо плавна прокрутка не спрацювала (фонова вкладка тощо) — стрибаємо одразу
     setTimeout(function () {
       var r = d.getBoundingClientRect();
-      if (r.top > innerHeight || r.bottom < 0) d.scrollIntoView({ block: 'center' });
+      if (r.top > innerHeight || r.bottom < 0) d.scrollIntoView({ block: 'start' });
     }, 1200);
     d.classList.remove('is-flash'); void d.offsetWidth; d.classList.add('is-flash');
   }
