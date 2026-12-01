@@ -48,7 +48,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=202611272030">
+  <link rel="stylesheet" href="css/style.css?v=202612011520">
 </head>
 <body>
 <a class="skip" href="#app" data-i18n="skip">Перейти до змісту</a>
@@ -84,6 +84,7 @@
     <li><a href="#/sponsors"><span data-i18n="nav.sponsors">Наші спонсори та партнери</span></a></li>
   </ol>
   <div class="menu__foot">
+    <a class="menu__donate" href="#/" data-donate data-i18n="don.tag">Підтримати школу</a>
     <a href="https://wa.me/380672392503" target="_blank" rel="noopener">WhatsApp</a>
     <a href="https://www.instagram.com/freeskyukraine/" target="_blank" rel="noopener">Instagram</a>
     <a href="https://www.facebook.com/FreeSkyUkraine/" target="_blank" rel="noopener">Facebook</a>
@@ -163,7 +164,10 @@
         <h1 data-i18n="hero.title">Школа FPV-дронів і STEM для дітей <span class="nowrap">6–17 років</span></h1>
         <p class="hero__slogan" data-i18n="slogan">Більше, ніж школа дронів</p>
         <p class="hero__sub" data-i18n="hero.sub">Від симулятора до справжніх польотів. У кожної дитини — свій план. Київ і Вінниця.</p>
-        <a class="btn btn--go" href="#/trial" data-i18n="cta.long">Записатися на безкоштовне пробне</a>
+        <div class="hero__cta">
+          <a class="btn btn--go" href="#/trial" data-i18n="cta.long">Записатися на безкоштовне пробне</a>
+          <a class="hero__donate" href="#/" data-donate data-i18n="don.tag">Підтримати школу</a>
+        </div>
 
         <ul class="facts">
           <li data-i18n="fact.age"><b>6–17</b> років</li>
@@ -249,6 +253,18 @@
         <p data-i18n="quote">Моє завдання — не обрати за дитину професію. Моє завдання — відчинити їй двері.</p>
         <cite data-i18n="quote.by">Сергій Ткачук, директор школи</cite>
       </blockquote>
+
+      <aside class="donate rv">
+        <div class="donate__text">
+          <p class="donate__tag" data-i18n="don.tag">Підтримати школу</p>
+          <h2 data-i18n="don.t">Допоможіть дітям літати</h2>
+          <p data-i18n="don.p">Кожен внесок допомагає школі оновлювати техніку й навчати більше дітей. Безпечна оплата через PayPal.</p>
+        </div>
+        <div class="donate__act">
+          <div class="donate__pp" data-paypal></div>
+          <a class="btn btn--donate donate__fallback" href="https://www.paypal.com/ncp/payment/GM4N3M3BLNSU6" target="_blank" rel="noopener" data-i18n="don.btn">Підтримати через PayPal</a>
+        </div>
+      </aside>
 
       <aside class="finale rv">
         <div class="finale__text">
@@ -594,6 +610,18 @@
         <a class="btn btn--line" href="mailto:freeskyukraine@outlook.com?subject=Partnership%20%C2%B7%20Free%20Sky%20Ukraine">Outlook</a>
         <a class="btn btn--line" href="https://wa.me/380957592188" target="_blank" rel="noopener">WhatsApp</a>
       </div>
+
+      <aside class="donate rv">
+        <div class="donate__text">
+          <p class="donate__tag" data-i18n="don.tag">Підтримати школу</p>
+          <h2 data-i18n="don.t">Допоможіть дітям літати</h2>
+          <p data-i18n="don.p">Кожен внесок допомагає школі оновлювати техніку й навчати більше дітей. Безпечна оплата через PayPal.</p>
+        </div>
+        <div class="donate__act">
+          <div class="donate__pp" data-paypal></div>
+          <a class="btn btn--donate donate__fallback" href="https://www.paypal.com/ncp/payment/GM4N3M3BLNSU6" target="_blank" rel="noopener" data-i18n="don.btn">Підтримати через PayPal</a>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -621,6 +649,18 @@
         <figure class="frame"><div class="frame__slot" data-label="SIM"><video src="img/video/sim-kids.mp4" poster="img/video/sim-kids.webp" muted autoplay loop playsinline preload="metadata" aria-label="Двоє дітей літають на симуляторах"></video></div></figure>
         <figure class="frame"><div class="frame__slot" data-label="WHOOP"><video src="img/video/whoop-hover.mp4" poster="img/video/whoop-hover.webp" muted autoplay loop playsinline preload="metadata" aria-label="Мікродрон висить над підлогою залу"></video></div></figure>
       </div>
+
+      <aside class="donate rv">
+        <div class="donate__text">
+          <p class="donate__tag" data-i18n="don.tag">Підтримати школу</p>
+          <h2 data-i18n="don.t">Допоможіть дітям літати</h2>
+          <p data-i18n="don.p">Кожен внесок допомагає школі оновлювати техніку й навчати більше дітей. Безпечна оплата через PayPal.</p>
+        </div>
+        <div class="donate__act">
+          <div class="donate__pp" data-paypal></div>
+          <a class="btn btn--donate donate__fallback" href="https://www.paypal.com/ncp/payment/GM4N3M3BLNSU6" target="_blank" rel="noopener" data-i18n="don.btn">Підтримати через PayPal</a>
+        </div>
+      </aside>
 
       <div class="places rv">
         <div class="place">
@@ -667,6 +707,18 @@
         <p data-i18n="sp.join">Дізнайтеся, як стати партнером школи і що ми можемо запропонувати.</p>
       </a>
 
+      <aside class="donate rv">
+        <div class="donate__text">
+          <p class="donate__tag" data-i18n="don.tag">Підтримати школу</p>
+          <h2 data-i18n="don.t">Допоможіть дітям літати</h2>
+          <p data-i18n="don.p">Кожен внесок допомагає школі оновлювати техніку й навчати більше дітей. Безпечна оплата через PayPal.</p>
+        </div>
+        <div class="donate__act">
+          <div class="donate__pp" data-paypal></div>
+          <a class="btn btn--donate donate__fallback" href="https://www.paypal.com/ncp/payment/GM4N3M3BLNSU6" target="_blank" rel="noopener" data-i18n="don.btn">Підтримати через PayPal</a>
+        </div>
+      </aside>
+
       <a class="btn btn--go rv" href="#/trial" data-i18n="cta.long">Записатися на безкоштовне пробне</a>
     </div>
   </section>
@@ -677,10 +729,10 @@
 
 <footer class="footer">
   <p>© <span id="year">2026</span> Free Sky Ukraine · <span data-i18n="slogan">Більше, ніж школа дронів</span></p>
-  <p><a href="#/sponsors" data-i18n="nav.sponsors">Наші спонсори та партнери</a> · <a href="#/partners" data-i18n="nav.partners">Партнерам</a> · <a href="#/contacts" data-i18n="nav.contacts">Контакти</a></p>
+  <p><a href="#/sponsors" data-i18n="nav.sponsors">Наші спонсори та партнери</a> · <a href="#/partners" data-i18n="nav.partners">Партнерам</a> · <a href="#/contacts" data-i18n="nav.contacts">Контакти</a> · <a href="#/" data-donate data-i18n="don.tag">Підтримати школу</a></p>
 </footer>
 
-<script src="js/i18n.js?v=202611272030"></script>
-<script src="js/app.js?v=202611272030"></script>
+<script src="js/i18n.js?v=202612011520"></script>
+<script src="js/app.js?v=202612011520"></script>
 </body>
 </html>

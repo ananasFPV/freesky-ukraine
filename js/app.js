@@ -89,6 +89,8 @@
     current = name;
     watchReveal();
     if (name === 'races') runTimer();
+    paypalRender();
+    if (wantDonate) { wantDonate = false; setTimeout(scrollToDonate, 80); }
   }
 
   function go(name) {
@@ -735,6 +737,68 @@
   var saved = null;
   try { saved = localStorage.getItem('fs-lang'); } catch (e) {}
   if (saved === 'en') setLang('en');
+
+  // --- пожертва через PayPal ---
+  // SDK підвантажуємо один раз і лише коли на екрані є блок пожертви;
+  // кнопку малюємо в кожному видимому блоці (вкладки приховані, тож рендеримо при показі)
+  var PP_ID = 'GM4N3M3BLNSU6';
+  var PP_SDK = 'https://www.paypal.com/sdk/js?client-id=BAAMGrLdTyI9_ww8fucK8cie44gOXjH_5fvMyJs7ox7UQuN0kEVVLe5ckVM0Lc_bydZruGcxd1_XcGb4po&components=hosted-buttons&disable-funding=venmo&currency=USD';
+  var ppState = 0, ppSeq = 0, wantDonate = false;
+
+  function ppFail(act) {
+    (act ? [act] : document.querySelectorAll('.donate__act')).forEach(function (a) {
+      if (!a.classList.contains('is-ready')) a.classList.add('is-failed');
+    });
+  }
+
+  function ppRenderOne(el) {
+    var act = el.parentNode;
+    el.classList.add('is-done');
+    el.id = 'paypal-container-' + PP_ID + (ppSeq++ ? '-' + ppSeq : '');
+    var guard = setTimeout(function () { ppFail(act); }, 8000);
+    function ok() { clearTimeout(guard); act.classList.remove('is-failed'); act.classList.add('is-ready'); }
+    function bad() { clearTimeout(guard); ppFail(act); }
+    try {
+      var r = window.paypal.HostedButtons({ hostedButtonId: PP_ID }).render('#' + el.id);
+      if (r && r.then) r.then(ok, bad); else ok();
+    } catch (e) { bad(); }
+  }
+
+  function paypalRender() {
+    var slots = document.querySelectorAll('.view:not([hidden]) [data-paypal]:not(.is-done)');
+    if (!slots.length) return;
+    if (ppState === 2) { slots.forEach(ppRenderOne); return; }
+    if (ppState === 3) { ppFail(); return; }
+    if (ppState === 1) return;
+    ppState = 1;
+    var sc = document.createElement('script');
+    sc.src = PP_SDK; sc.async = true;
+    sc.onload = function () {
+      if (!window.paypal || !window.paypal.HostedButtons) { ppState = 3; ppFail(); return; }
+      ppState = 2; paypalRender();
+    };
+    sc.onerror = function () { ppState = 3; ppFail(); };
+    document.head.appendChild(sc);
+  }
+
+  function scrollToDonate() {
+    var d = document.querySelector('.view:not([hidden]) .donate');
+    if (!d) return;
+    d.classList.add('on');
+    d.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+    d.classList.remove('is-flash'); void d.offsetWidth; d.classList.add('is-flash');
+  }
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-donate]');
+    if (!a) return;
+    e.preventDefault();
+    closeMenu();
+    if (document.querySelector('.view:not([hidden]) .donate')) { setTimeout(scrollToDonate, 60); return; }
+    wantDonate = true;
+    if (current === 'home') { show('home'); return; }
+    location.hash = '#/';
+  });
 
   show(viewFromHash());
 })();

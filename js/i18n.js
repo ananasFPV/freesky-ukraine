@@ -96,6 +96,10 @@ window.FS_I18N = {
     'sp.other.p': 'A place for other partners we thank in our posts.',
     'sp.join.t': 'Your logo could be here',
     'sp.join': 'Find out how to partner with the school and what we can offer.',
+    'don.tag': 'Support the school',
+    'don.t': 'Help kids fly',
+    'don.p': 'Every donation helps the school upgrade its equipment and teach more children. Secure payment via PayPal.',
+    'don.btn': 'Donate via PayPal',
 
     'hero.title': 'FPV drone &amp; STEM school for kids <span class="nowrap">aged 6–17</span>',
     'hero.sub': 'From the simulator to real flights. Every child gets a personal plan. Kyiv and Vinnytsia.',
