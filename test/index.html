@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=test-202612011600">
+  <link rel="stylesheet" href="css/style.css?v=test-202612011610">
 </head>
 <body>
 <a class="skip" href="#app" data-i18n="skip">Перейти до змісту</a>
@@ -277,11 +277,33 @@
         <div class="donate__text">
           <p class="donate__tag" data-i18n="don.tag">Підтримати школу</p>
           <h2 data-i18n="don.t">Допоможіть дітям літати</h2>
-          <p data-i18n="don.p">Кожен внесок допомагає школі оновлювати техніку й навчати більше дітей. Безпечна оплата через PayPal.</p>
+          <p data-i18n="don.p">Оберіть зручний спосіб нижче. Кожен внесок допомагає школі оновлювати техніку й навчати більше дітей.</p>
         </div>
-        <div class="donate__act">
-          <div class="donate__pp" data-paypal></div>
-          <a class="btn btn--donate donate__fallback" href="https://www.paypal.com/ncp/payment/GM4N3M3BLNSU6" target="_blank" rel="noopener" data-i18n="don.btn">Підтримати через PayPal</a>
+        <div class="donate__ways">
+          <div class="way way--mono">
+            <span class="way__num">01</span>
+            <h3 data-i18n="don.mono.t">Monobank · банка</h3>
+            <p data-i18n="don.mono">Будь-якою банківською карткою, Apple Pay або Google Pay. Займає хвилину.</p>
+            <a class="btn btn--donate way__go" href="https://send.monobank.ua/jar/9MPHndFcZg" target="_blank" rel="noopener" data-i18n="don.mono.btn">Поповнити банку</a>
+          </div>
+          <div class="way way--pp">
+            <span class="way__num">02</span>
+            <h3>PayPal</h3>
+            <p data-i18n="don.pp">Карткою або з акаунта PayPal, у доларах. Введіть суму й натисніть кнопку.</p>
+            <div class="donate__act">
+              <div class="donate__pp" data-paypal></div>
+              <a class="btn btn--donate donate__fallback" href="https://www.paypal.com/ncp/payment/GM4N3M3BLNSU6" target="_blank" rel="noopener" data-i18n="don.btn">Підтримати через PayPal</a>
+            </div>
+          </div>
+          <div class="way way--crypto">
+            <span class="way__num">03</span>
+            <h3 data-i18n="don.usdt.t">Криптовалюта · USDT</h3>
+            <p class="way__net" data-i18n="don.usdt.net">Мережа TRON (TRC-20)</p>
+            <img class="way__qr" src="img/donate/usdt-trc20.svg" width="232" height="232" alt="QR-код гаманця USDT TRC-20" loading="lazy">
+            <code class="way__addr">TVdKbJ1s3XLBCBPEc55rhZ1Mx9k4CuDFuq</code>
+            <button class="btn btn--line way__copy" type="button" data-copy="TVdKbJ1s3XLBCBPEc55rhZ1Mx9k4CuDFuq"><span data-i18n="don.copy">Скопіювати адресу</span></button>
+            <p class="way__warn" data-i18n="don.usdt.warn">Надсилайте лише USDT у мережі TRC-20. Кошти з інших мереж буде втрачено.</p>
+          </div>
         </div>
       </aside>
 
@@ -733,11 +755,33 @@
         <div class="donate__text">
           <p class="donate__tag" data-i18n="don.tag">Підтримати школу</p>
           <h2 data-i18n="don.t">Допоможіть дітям літати</h2>
-          <p data-i18n="don.p">Кожен внесок допомагає школі оновлювати техніку й навчати більше дітей. Безпечна оплата через PayPal.</p>
+          <p data-i18n="don.p">Оберіть зручний спосіб нижче. Кожен внесок допомагає школі оновлювати техніку й навчати більше дітей.</p>
         </div>
-        <div class="donate__act">
-          <div class="donate__pp" data-paypal></div>
-          <a class="btn btn--donate donate__fallback" href="https://www.paypal.com/ncp/payment/GM4N3M3BLNSU6" target="_blank" rel="noopener" data-i18n="don.btn">Підтримати через PayPal</a>
+        <div class="donate__ways">
+          <div class="way way--mono">
+            <span class="way__num">01</span>
+            <h3 data-i18n="don.mono.t">Monobank · банка</h3>
+            <p data-i18n="don.mono">Будь-якою банківською карткою, Apple Pay або Google Pay. Займає хвилину.</p>
+            <a class="btn btn--donate way__go" href="https://send.monobank.ua/jar/9MPHndFcZg" target="_blank" rel="noopener" data-i18n="don.mono.btn">Поповнити банку</a>
+          </div>
+          <div class="way way--pp">
+            <span class="way__num">02</span>
+            <h3>PayPal</h3>
+            <p data-i18n="don.pp">Карткою або з акаунта PayPal, у доларах. Введіть суму й натисніть кнопку.</p>
+            <div class="donate__act">
+              <div class="donate__pp" data-paypal></div>
+              <a class="btn btn--donate donate__fallback" href="https://www.paypal.com/ncp/payment/GM4N3M3BLNSU6" target="_blank" rel="noopener" data-i18n="don.btn">Підтримати через PayPal</a>
+            </div>
+          </div>
+          <div class="way way--crypto">
+            <span class="way__num">03</span>
+            <h3 data-i18n="don.usdt.t">Криптовалюта · USDT</h3>
+            <p class="way__net" data-i18n="don.usdt.net">Мережа TRON (TRC-20)</p>
+            <img class="way__qr" src="img/donate/usdt-trc20.svg" width="232" height="232" alt="QR-код гаманця USDT TRC-20" loading="lazy">
+            <code class="way__addr">TVdKbJ1s3XLBCBPEc55rhZ1Mx9k4CuDFuq</code>
+            <button class="btn btn--line way__copy" type="button" data-copy="TVdKbJ1s3XLBCBPEc55rhZ1Mx9k4CuDFuq"><span data-i18n="don.copy">Скопіювати адресу</span></button>
+            <p class="way__warn" data-i18n="don.usdt.warn">Надсилайте лише USDT у мережі TRC-20. Кошти з інших мереж буде втрачено.</p>
+          </div>
         </div>
       </aside>
     </div>
@@ -772,11 +816,33 @@
         <div class="donate__text">
           <p class="donate__tag" data-i18n="don.tag">Підтримати школу</p>
           <h2 data-i18n="don.t">Допоможіть дітям літати</h2>
-          <p data-i18n="don.p">Кожен внесок допомагає школі оновлювати техніку й навчати більше дітей. Безпечна оплата через PayPal.</p>
+          <p data-i18n="don.p">Оберіть зручний спосіб нижче. Кожен внесок допомагає школі оновлювати техніку й навчати більше дітей.</p>
         </div>
-        <div class="donate__act">
-          <div class="donate__pp" data-paypal></div>
-          <a class="btn btn--donate donate__fallback" href="https://www.paypal.com/ncp/payment/GM4N3M3BLNSU6" target="_blank" rel="noopener" data-i18n="don.btn">Підтримати через PayPal</a>
+        <div class="donate__ways">
+          <div class="way way--mono">
+            <span class="way__num">01</span>
+            <h3 data-i18n="don.mono.t">Monobank · банка</h3>
+            <p data-i18n="don.mono">Будь-якою банківською карткою, Apple Pay або Google Pay. Займає хвилину.</p>
+            <a class="btn btn--donate way__go" href="https://send.monobank.ua/jar/9MPHndFcZg" target="_blank" rel="noopener" data-i18n="don.mono.btn">Поповнити банку</a>
+          </div>
+          <div class="way way--pp">
+            <span class="way__num">02</span>
+            <h3>PayPal</h3>
+            <p data-i18n="don.pp">Карткою або з акаунта PayPal, у доларах. Введіть суму й натисніть кнопку.</p>
+            <div class="donate__act">
+              <div class="donate__pp" data-paypal></div>
+              <a class="btn btn--donate donate__fallback" href="https://www.paypal.com/ncp/payment/GM4N3M3BLNSU6" target="_blank" rel="noopener" data-i18n="don.btn">Підтримати через PayPal</a>
+            </div>
+          </div>
+          <div class="way way--crypto">
+            <span class="way__num">03</span>
+            <h3 data-i18n="don.usdt.t">Криптовалюта · USDT</h3>
+            <p class="way__net" data-i18n="don.usdt.net">Мережа TRON (TRC-20)</p>
+            <img class="way__qr" src="img/donate/usdt-trc20.svg" width="232" height="232" alt="QR-код гаманця USDT TRC-20" loading="lazy">
+            <code class="way__addr">TVdKbJ1s3XLBCBPEc55rhZ1Mx9k4CuDFuq</code>
+            <button class="btn btn--line way__copy" type="button" data-copy="TVdKbJ1s3XLBCBPEc55rhZ1Mx9k4CuDFuq"><span data-i18n="don.copy">Скопіювати адресу</span></button>
+            <p class="way__warn" data-i18n="don.usdt.warn">Надсилайте лише USDT у мережі TRC-20. Кошти з інших мереж буде втрачено.</p>
+          </div>
         </div>
       </aside>
 
@@ -829,11 +895,33 @@
         <div class="donate__text">
           <p class="donate__tag" data-i18n="don.tag">Підтримати школу</p>
           <h2 data-i18n="don.t">Допоможіть дітям літати</h2>
-          <p data-i18n="don.p">Кожен внесок допомагає школі оновлювати техніку й навчати більше дітей. Безпечна оплата через PayPal.</p>
+          <p data-i18n="don.p">Оберіть зручний спосіб нижче. Кожен внесок допомагає школі оновлювати техніку й навчати більше дітей.</p>
         </div>
-        <div class="donate__act">
-          <div class="donate__pp" data-paypal></div>
-          <a class="btn btn--donate donate__fallback" href="https://www.paypal.com/ncp/payment/GM4N3M3BLNSU6" target="_blank" rel="noopener" data-i18n="don.btn">Підтримати через PayPal</a>
+        <div class="donate__ways">
+          <div class="way way--mono">
+            <span class="way__num">01</span>
+            <h3 data-i18n="don.mono.t">Monobank · банка</h3>
+            <p data-i18n="don.mono">Будь-якою банківською карткою, Apple Pay або Google Pay. Займає хвилину.</p>
+            <a class="btn btn--donate way__go" href="https://send.monobank.ua/jar/9MPHndFcZg" target="_blank" rel="noopener" data-i18n="don.mono.btn">Поповнити банку</a>
+          </div>
+          <div class="way way--pp">
+            <span class="way__num">02</span>
+            <h3>PayPal</h3>
+            <p data-i18n="don.pp">Карткою або з акаунта PayPal, у доларах. Введіть суму й натисніть кнопку.</p>
+            <div class="donate__act">
+              <div class="donate__pp" data-paypal></div>
+              <a class="btn btn--donate donate__fallback" href="https://www.paypal.com/ncp/payment/GM4N3M3BLNSU6" target="_blank" rel="noopener" data-i18n="don.btn">Підтримати через PayPal</a>
+            </div>
+          </div>
+          <div class="way way--crypto">
+            <span class="way__num">03</span>
+            <h3 data-i18n="don.usdt.t">Криптовалюта · USDT</h3>
+            <p class="way__net" data-i18n="don.usdt.net">Мережа TRON (TRC-20)</p>
+            <img class="way__qr" src="img/donate/usdt-trc20.svg" width="232" height="232" alt="QR-код гаманця USDT TRC-20" loading="lazy">
+            <code class="way__addr">TVdKbJ1s3XLBCBPEc55rhZ1Mx9k4CuDFuq</code>
+            <button class="btn btn--line way__copy" type="button" data-copy="TVdKbJ1s3XLBCBPEc55rhZ1Mx9k4CuDFuq"><span data-i18n="don.copy">Скопіювати адресу</span></button>
+            <p class="way__warn" data-i18n="don.usdt.warn">Надсилайте лише USDT у мережі TRC-20. Кошти з інших мереж буде втрачено.</p>
+          </div>
         </div>
       </aside>
 
@@ -851,7 +939,7 @@
   <p><a href="#/rent" data-i18n="nav.rent">Оренда траси</a> · <a href="#/sponsors" data-i18n="nav.sponsors">Наші спонсори та партнери</a> · <a href="#/partners" data-i18n="nav.partners">Партнерам</a> · <a href="#/contacts" data-i18n="nav.contacts">Контакти</a> · <a href="#/" data-donate data-i18n="don.tag">Підтримати школу</a></p>
 </footer>
 
-<script src="js/i18n.js?v=test-202612011550"></script>
-<script src="js/app.js?v=test-202612011550"></script>
+<script src="js/i18n.js?v=test-202612011610"></script>
+<script src="js/app.js?v=test-202612011610"></script>
 </body>
 </html>
