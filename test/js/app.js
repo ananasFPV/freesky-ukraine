@@ -786,6 +786,11 @@
     if (!d) return;
     d.classList.add('on');
     d.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+    // якщо плавна прокрутка не спрацювала (фонова вкладка тощо) — стрибаємо одразу
+    setTimeout(function () {
+      var r = d.getBoundingClientRect();
+      if (r.top > innerHeight || r.bottom < 0) d.scrollIntoView({ block: 'center' });
+    }, 1200);
     d.classList.remove('is-flash'); void d.offsetWidth; d.classList.add('is-flash');
   }
 
