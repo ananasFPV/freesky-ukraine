@@ -1059,13 +1059,17 @@ input, textarea { caret-color: var(--go); }
 .donate__tag::before { font-size: 15px; letter-spacing: 0; }
 .donate__act { width: 100%; }
 .donate__pp { min-height: 56px; }
-.donate__act.is-ready .donate__pp { background: #fff; border-radius: 14px; padding: 16px 16px 8px; }
+.donate__act.is-ready .donate__pp { color: var(--text); }
+.donate .donate__pp p { color: inherit; }
 .donate__fallback { display: none; width: 100%; }
 .donate__act.is-failed .donate__pp { display: none; }
 .donate__act.is-failed .donate__fallback { display: inline-flex; }
 .btn--donate { background: var(--led-2); color: #fff; }
 .btn--donate:hover { box-shadow: 0 0 0 6px rgba(255, 59, 141, .16), 0 0 32px rgba(255, 59, 141, .4); }
-@media (min-width: 820px) { .donate { grid-template-columns: 1.2fr minmax(300px, 340px); } }
+@media (min-width: 820px) {
+  .donate { grid-template-columns: 1.2fr minmax(300px, 360px); align-items: start; }
+  .donate__text { position: sticky; top: 96px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .hero__donate::before, .donate__tag::before, .menu__donate::before, .donate.is-flash { animation: none; }
 }
