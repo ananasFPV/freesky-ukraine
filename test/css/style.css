@@ -1024,3 +1024,48 @@ input, textarea { caret-color: var(--go); }
 @media (prefers-reduced-motion: reduce) {
   .menu-btn::after, .swipe-tab.nudge { animation: none; }
 }
+
+/* --- пожертва (PayPal) --- */
+.hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; }
+.hero__donate {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 0;
+  font: 500 15px var(--head); color: var(--led-2); text-decoration: none;
+}
+.hero__donate::before, .donate__tag::before, .menu__donate::before {
+  content: "\2665"; text-shadow: 0 0 10px var(--led-2), 0 0 22px rgba(255, 59, 141, .6);
+  animation: pp-beat 1.8s ease-in-out infinite;
+}
+.hero__donate:hover { color: #ff7ab0; }
+.menu__foot a.menu__donate { color: var(--led-2); }
+.menu__donate::before { margin-right: 6px; }
+@keyframes pp-beat { 0%, 60%, 100% { transform: scale(1); } 15% { transform: scale(1.25); } 30% { transform: scale(.95); } }
+.hero__donate::before, .donate__tag::before, .menu__donate::before { display: inline-block; }
+
+.donate {
+  display: grid; gap: 20px 40px; align-items: center;
+  margin: 8px 0 clamp(24px, 5vw, 56px); padding: clamp(24px, 4vw, 44px);
+  border: 1px solid rgba(255, 59, 141, .45); border-radius: 18px;
+  background: radial-gradient(120% 140% at 0% 0%, rgba(255, 59, 141, .13), transparent 55%), var(--bg-2);
+  box-shadow: 0 0 36px rgba(255, 59, 141, .12), inset 0 0 0 1px rgba(255, 59, 141, .06);
+}
+.donate.is-flash { animation: pp-flash 1.4s var(--ease); }
+@keyframes pp-flash { 0%, 100% { box-shadow: 0 0 36px rgba(255, 59, 141, .12); } 30% { box-shadow: 0 0 0 4px rgba(255, 59, 141, .35), 0 0 60px rgba(255, 59, 141, .45); } }
+.donate h2 { margin-bottom: .35em; }
+.donate p { margin: 0; color: #c3cbd8; }
+.donate .donate__tag {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+  font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--led-2);
+}
+.donate__tag::before { font-size: 15px; letter-spacing: 0; }
+.donate__act { width: 100%; }
+.donate__pp { min-height: 56px; }
+.donate__act.is-ready .donate__pp { background: #fff; border-radius: 14px; padding: 16px 16px 8px; }
+.donate__fallback { display: none; width: 100%; }
+.donate__act.is-failed .donate__pp { display: none; }
+.donate__act.is-failed .donate__fallback { display: inline-flex; }
+.btn--donate { background: var(--led-2); color: #fff; }
+.btn--donate:hover { box-shadow: 0 0 0 6px rgba(255, 59, 141, .16), 0 0 32px rgba(255, 59, 141, .4); }
+@media (min-width: 820px) { .donate { grid-template-columns: 1.2fr minmax(300px, 340px); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero__donate::before, .donate__tag::before, .menu__donate::before, .donate.is-flash { animation: none; }
+}
