@@ -305,7 +305,7 @@ window.FS_I18N = {
     'contacts.title': 'Sign-up and questions',
     'c.wa': 'WhatsApp · class sign-up or other questions',
     'c.tg': 'Telegram · partnerships only',
-    'c.tgn': 'Not for lesson sign-up: please use WhatsApp',
+    'c.tgn': 'Not for lesson sign-up',
     'p.tg': 'Telegram · partnerships only',
     'c.em': 'Email · partnerships',
     'c.ch': 'Telegram channel',
