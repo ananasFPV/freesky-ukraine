@@ -195,6 +195,29 @@
   document.addEventListener('touchcancel', function () { sw = null; }, { passive: true });
 
 
+  // головний заголовок один раз загоряється по літерах
+  (function () {
+    var h = document.querySelector('.hero h1');
+    if (!h || calm) return;
+    var html = h.innerHTML, n = 0;
+    (function walk(node) {
+      [].slice.call(node.childNodes).forEach(function (t) {
+        if (t.nodeType === 1) return walk(t);
+        if (t.nodeType !== 3) return;
+        var f = document.createDocumentFragment();
+        Array.from(t.nodeValue).forEach(function (ch) {
+          if (/\s/.test(ch)) { f.appendChild(document.createTextNode(ch)); return; }
+          var s = document.createElement('span');
+          s.className = 'ch'; s.textContent = ch;
+          s.style.animationDelay = (200 + n++ * 22) + 'ms';
+          f.appendChild(s);
+        });
+        t.parentNode.replaceChild(f, t);
+      });
+    })(h);
+    setTimeout(function () { if (h.querySelector('.ch')) h.innerHTML = html; }, 200 + n * 22 + 600);
+  })();
+
   // --- табло часу на сторінці змагань ---
 
   var timerEl = document.querySelector('.timer__time');
