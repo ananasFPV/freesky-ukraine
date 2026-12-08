@@ -26,7 +26,6 @@
   var rentForm = document.getElementById('rent');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var heroVideo = document.querySelector('.hero__video');
-  if (/[?&]font=b\b/.test(location.search)) document.documentElement.classList.add('font-b');
 
   var current = null;
   var busy = false, pending = null;

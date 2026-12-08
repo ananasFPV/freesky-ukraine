@@ -1,8 +1,7 @@
 (function () {
   'use strict';
 
-  // Адреса веб-застосунку Google Apps Script (див. apps-script/README.md).
-  // Поки порожня, форма відкриває WhatsApp менеджера.
+  // Apps Script: заявки в таблицю й Telegram
   var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzm0ttPBx_XmIThJE0RXWSoZHo1PlUi3-tTCZ6CwJgCKGoufMEyHUoWSu8OceVlD0kNww/exec';
 
   var views = document.querySelectorAll('.view');
@@ -26,8 +25,7 @@
   var form = document.getElementById('signup');
   var rentForm = document.getElementById('rent');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var heroTrack = document.querySelector('.hero__track');
-  if (calm && heroTrack && heroTrack.pauseAnimations) heroTrack.pauseAnimations();
+  var heroVideo = document.querySelector('.hero__video');
 
   var current = null;
   var busy = false, pending = null;
@@ -87,7 +85,6 @@
     syncSticky();
     window.scrollTo(0, 0);
     current = name;
-    watchReveal();
     if (name === 'races') runTimer();
     paypalRender();
     if (wantDonate) { wantDonate = false; setTimeout(scrollToDonate, 80); }
@@ -197,25 +194,6 @@
 
   document.addEventListener('touchcancel', function () { sw = null; }, { passive: true });
 
-  // --- поява блоків ---
-
-  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting) {
-        en.target.classList.add('on');
-        io.unobserve(en.target);
-      }
-    });
-  }, { rootMargin: '0px 0px -8% 0px' }) : null;
-
-  function watchReveal() {
-    var items = document.querySelectorAll('.view:not([hidden]) .rv:not(.on)');
-    items.forEach(function (el, i) {
-      if (!io) { el.classList.add('on'); return; }
-      el.style.transitionDelay = Math.min(i, 4) * 60 + 'ms';
-      io.observe(el);
-    });
-  }
 
   // --- табло часу на сторінці змагань ---
 
@@ -235,9 +213,7 @@
     requestAnimationFrame(tick);
   }
 
-  // --- форма запису ---
-  // Заявка йде в Google-таблицю й Telegram через Apps Script.
-  // Якщо скрипт не налаштований або не відповідає, пропонуємо WhatsApp.
+  // --- форма запису (якщо скрипт не відповів, пропонуємо WhatsApp) ---
 
   // помилка біля поля: текстом, а не лише кольором рамки
   function fieldError(f, text) {
@@ -337,107 +313,8 @@
   form.addEventListener('input', function (e) { if (e.target.classList.contains('bad')) fieldError(e.target, ''); });
 
 
-  // --- білий неон: світлий текст спалахує по літерах, коли доходить до нього прокручування ---
-
-  (function () {
-    // лише заголовки сторінок і розділів; абзаци, підписи й форми лишаються спокійними
-    var targets = [].slice.call(document.querySelectorAll('main h1, main h2')).filter(function (el) {
-      return !el.closest('form');
-    });
-    if (!targets.length) return;
-    if (calm || !('IntersectionObserver' in window)) {
-      targets.forEach(function (el) { el.classList.add('neon', 'lit-done'); });
-      return;
-    }
-
-    // розбиваємо текст на літери, не чіпаючи вкладених тегів (<b>, <a> тощо)
-    function split(el) {
-      var chars = [];
-      var walk = function (node) {
-        [].slice.call(node.childNodes).forEach(function (n) {
-          if (n.nodeType === 3) {
-            var frag = document.createDocumentFragment();
-            n.nodeValue.split(/(\s+)/).forEach(function (part) {
-              if (!part) return;
-              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
-              var w = document.createElement('span');
-              w.className = 'nw';
-              Array.from(part).forEach(function (c) {
-                var s = document.createElement('span');
-                s.className = 'ch';
-                s.textContent = c;
-                w.appendChild(s);
-                chars.push(s);
-              });
-              frag.appendChild(w);
-            });
-            n.parentNode.replaceChild(frag, n);
-          } else if (n.nodeType === 1) walk(n);
-        });
-      };
-      walk(el);
-      return chars;
-    }
-
-    function light(el) {
-      var html = el.innerHTML;
-      var chars = split(el);
-      // літери йдуть одна за одною; довгий текст іде швидше, щоб не тягнулося
-      // увесь заголовок спалахує максимум за ~0,6 с
-      var step = Math.max(6, Math.min(40, 600 / Math.max(chars.length, 1)));
-      chars.forEach(function (c, i) { c.style.animationDelay = Math.round(i * step) + 'ms'; });
-      el.classList.add('lighting');
-      el.classList.remove('wait');
-      setTimeout(function () {
-        // повертаємо звичайну розмітку (щоб працював перемикач мови) і лишаємо світіння
-        if (el.querySelector('.ch')) el.innerHTML = html;
-        el.classList.add('lit-done');
-        el.classList.remove('lighting');
-      }, chars.length * step + 460);
-    }
 
 
-    var seen = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        seen.unobserve(en.target);
-        var el = en.target;
-        setTimeout(function () {
-          light(el);
-        }, 60);
-      });
-    }, { rootMargin: '0px 0px -15% 0px', threshold: 0.2 });
-    targets.forEach(function (el) { el.classList.add('neon', 'wait'); seen.observe(el); });
-  })();
-
-  // --- світіння за фото: вмикаємо пульс лише для фото, які зараз на екрані ---
-
-  (function () {
-    var frames = [].slice.call(document.querySelectorAll('.frame')).filter(function (f) {
-      return f.querySelector('.frame__slot > img, .frame__slot > video') && !f.querySelector('.frame__slot--logo');
-    });
-    frames.forEach(function (f) { f.classList.add('glow'); });
-    if (!('IntersectionObserver' in window)) { frames.forEach(function (f) { f.classList.add('vis'); }); return; }
-    var io2 = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { en.target.classList.toggle('vis', en.isIntersecting); });
-    }, { rootMargin: '80px 0px' });
-    frames.forEach(function (f) { io2.observe(f); });
-  })();
-
-  // --- головний екран: дрони й траса ---
-  // На телефоні прибираємо SVG-розмиття (воно найважче для графіки), а коли екран
-  // не видно — ставимо анімацію на паузу, щоб не забирала ресурси у відео й прокрутки.
-  if (heroTrack) {
-    if (window.matchMedia('(max-width: 719px), (pointer: coarse)').matches) {
-      heroTrack.querySelectorAll('[filter]').forEach(function (n) { n.removeAttribute('filter'); });
-      heroTrack.classList.add('lite');
-    }
-    if (!calm && heroTrack.pauseAnimations && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) {
-        if (en[0].isIntersecting) heroTrack.unpauseAnimations(); else heroTrack.pauseAnimations();
-      }).observe(heroTrack);
-    }
-  }
 
   // --- анімація успішної заявки: форма згортається, малюється зелена галочка ---
 
@@ -499,10 +376,7 @@
     setTimeout(finish, 420);
   }
 
-  // --- заявка на оренду траси ---
-  // Іде тим самим шляхом, що й запис на пробне (Apps Script → таблиця + Telegram),
-  // з позначкою type=rental. Поля parent/city/age/mil заповнені так, щоб і стара
-  // версія скрипта, яка ще не знає про оренду, надіслала зрозуміле повідомлення.
+  // --- заявка на оренду траси (той самий скрипт, type=rental) ---
 
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-scroll]');
@@ -609,8 +483,8 @@
     });
   }
 
-  // відео без звуку: грають лише коли їх видно на екрані
-  var clips = [].slice.call(document.querySelectorAll('.frame__slot video'));
+  // відео грають, лише коли їх видно
+  var clips = [].slice.call(document.querySelectorAll('.frame__slot video, .hero__video'));
   clips.forEach(function (v) { v.removeAttribute('autoplay'); v.muted = true; });
   if (!calm && 'IntersectionObserver' in window) {
     var clipWatch = new IntersectionObserver(function (entries) {
@@ -622,42 +496,14 @@
     clips.forEach(function (v) { clipWatch.observe(v); });
   }
 
-  // бігуча стрічка: рух рахуємо самі в пікселях, щоб на стику не було ривка
-  // (ширина міряється заново після завантаження шрифтів і при зміні розміру екрана)
-  var tickerTrack = document.querySelector('.ticker__track');
-  if (tickerTrack && !calm) {
-    var tGroup = tickerTrack.firstElementChild, tW = 0, tX = 0, tLast = 0, tOn = false, tRaf = 0;
-    var measure = function () { tW = tGroup.getBoundingClientRect().width; };
-    var step = function (now) {
-      if (!tOn) { tRaf = 0; return; }
-      var dt = tLast ? Math.min(now - tLast, 64) : 0;
-      tLast = now;
-      tX -= dt * 0.06; // ~60 px за секунду
-      if (tW && tX <= -tW) tX += tW;
-      tickerTrack.style.transform = 'translate3d(' + tX.toFixed(2) + 'px,0,0)';
-      tRaf = requestAnimationFrame(step);
-    };
-    var tickerRun = function (on) {
-      tOn = on;
-      if (on && !tRaf) { tLast = 0; tRaf = requestAnimationFrame(step); }
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (en) { tickerRun(en[0].isIntersecting); }).observe(tickerTrack.parentNode);
-    } else tickerRun(true);
-  }
 
-  // верхня панель: суцільне тло, щойно сторінка зрушила, щоб текст не ліз під логотип
+  // суцільне тло шапки після прокрутки
   var topbar = document.querySelector('.topbar'), tbTick = false;
   var syncTop = function () { tbTick = false; topbar.classList.toggle('scrolled', window.scrollY > 8); };
   window.addEventListener('scroll', function () { if (!tbTick) { tbTick = true; requestAnimationFrame(syncTop); } }, { passive: true });
   syncTop();
 
-  // --- «Що всередині дрона»: 60 кадрів, відрендерених у Blender ---
-  // Кадри вантажимо лише коли секція близько; на телефоні — менші (480 px).
-  // Під час прокручування просто малюємо потрібний кадр у canvas: це дешево для телефону.
+  // --- «Що всередині дрона»: 60 кадрів з Blender, на телефоні 480 px ---
   (function () {
     var sec = document.querySelector('.xray');
     if (!sec) return;
@@ -738,9 +584,7 @@
   try { saved = localStorage.getItem('fs-lang'); } catch (e) {}
   if (saved === 'en') setLang('en');
 
-  // --- пожертва через PayPal ---
-  // SDK підвантажуємо один раз і лише коли на екрані є блок пожертви;
-  // кнопку малюємо в кожному видимому блоці (вкладки приховані, тож рендеримо при показі)
+  // --- PayPal: SDK вантажимо один раз, коли є видимий блок пожертви ---
   var PP_ID = 'GM4N3M3BLNSU6';
   var PP_SDK = 'https://www.paypal.com/sdk/js?client-id=BAAMGrLdTyI9_ww8fucK8cie44gOXjH_5fvMyJs7ox7UQuN0kEVVLe5ckVM0Lc_bydZruGcxd1_XcGb4po&components=hosted-buttons&disable-funding=venmo&currency=USD';
   var ppState = 0, ppSeq = 0, wantDonate = false;
