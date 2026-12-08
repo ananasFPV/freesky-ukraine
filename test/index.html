@@ -53,7 +53,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=test-202612082340">
+  <link rel="stylesheet" href="css/style.css?v=test-202612082350">
 </head>
 <body>
 <a class="skip" href="#app" data-i18n="skip">Перейти до змісту</a>
@@ -106,7 +106,7 @@
 
 <main id="app">
 
-  <!-- 01 Головна -->
+  <!-- Головна -->
   <section class="view" data-view="home">
     <div class="hero">
       <video class="hero__video" src="img/video/track-lap.mp4" poster="img/video/track-lap.webp" muted autoplay loop playsinline preload="metadata" aria-hidden="true"></video>
@@ -138,7 +138,7 @@
           <a class="link-arrow" href="#/about" data-i18n="home.more">Про школу та методику</a>
         </div>
         <figure class="frame frame--wide">
-          <div class="frame__slot" data-label="IMG 01"><img src="img/photos/hands-pocket.webp" alt="Руки на пульті RadioMaster Pocket" loading="lazy" style="object-position:center 45%">
+          <div class="frame__slot"><img src="img/photos/hands-pocket.webp" alt="Руки на пульті RadioMaster Pocket" loading="lazy" style="object-position:center 45%">
             <span data-i18n="ph.table">Стіл з дронами, пультами й окулярами</span>
           </div>
         </figure>
@@ -181,7 +181,7 @@
       </div>
 
       <a class="rent-promo rv" href="#/rent">
-        <figure class="frame"><div class="frame__slot" data-label="FPV"><video src="img/video/track-lap.mp4" poster="img/video/track-lap.webp" muted autoplay loop playsinline preload="metadata" aria-label="Коло трасою очима пілота"></video></div></figure>
+        <figure class="frame"><div class="frame__slot"><video src="img/video/track-lap.mp4" poster="img/video/track-lap.webp" muted autoplay loop playsinline preload="metadata" aria-label="Коло трасою очима пілота"></video></div></figure>
         <div>
           <span class="badge-new" data-i18n="new">нове</span>
           <h2 data-i18n="promo.t">Траса в оренду — погодинно</h2>
@@ -203,13 +203,11 @@
         </div>
         <div class="donate__ways">
           <div class="way way--mono">
-            <span class="way__num">01</span>
             <h3 data-i18n="don.mono.t">Monobank · банка</h3>
             <p data-i18n="don.mono">Будь-якою банківською карткою, Apple Pay або Google Pay. Займає хвилину.</p>
             <a class="btn btn--donate way__go" href="https://send.monobank.ua/jar/9MPHndFcZg" target="_blank" rel="noopener" data-i18n="don.mono.btn">Поповнити банку</a>
           </div>
           <div class="way way--pp">
-            <span class="way__num">02</span>
             <h3>PayPal</h3>
             <p data-i18n="don.pp">Карткою або з акаунта PayPal, у доларах. Введіть суму й натисніть кнопку.</p>
             <div class="donate__act">
@@ -218,7 +216,6 @@
             </div>
           </div>
           <div class="way way--crypto">
-            <span class="way__num">03</span>
             <h3 data-i18n="don.usdt.t">Криптовалюта · USDT</h3>
             <p class="way__net" data-i18n="don.usdt.net">Мережа TRON (TRC-20)</p>
             <img class="way__qr" src="img/donate/usdt-trc20.svg" width="232" height="232" alt="QR-код гаманця USDT TRC-20">
@@ -242,7 +239,7 @@
     </div>
   </section>
 
-  <!-- 02 Про школу -->
+  <!-- Про школу -->
   <section class="view" data-view="about" hidden>
     <div class="wrap">
       <header class="page-head">
@@ -264,7 +261,7 @@
           <p data-i18n="method.p">Директор школи Сергій Ткачук — музикант і педагог за освітою. Він переніс у навчання дронів те, що знає кожен музикант.</p>
         </div>
         <figure class="frame">
-          <div class="frame__slot" data-label="IMG 02"><img src="img/photos/laptop-sim.webp" alt="Учень тренується на симуляторі" loading="lazy" style="object-position:center 40%">
+          <div class="frame__slot"><img src="img/photos/laptop-sim.webp" alt="Учень тренується на симуляторі" loading="lazy" style="object-position:center 40%">
             <span data-i18n="ph.hands">Руки на пульті, вид з-за плеча</span>
           </div>
         </figure>
@@ -290,17 +287,17 @@
       <p class="note rv" data-i18n="gear.note">Купувати свій дрон не потрібно.</p>
 
       <div class="gallery rv">
-        <figure class="frame"><div class="frame__slot" data-label="IMG 03"><video src="img/video/sim-kids.mp4" poster="img/video/sim-kids.webp" muted autoplay loop playsinline preload="metadata" aria-label="Діти тренуються на симуляторі Liftoff"></video></div></figure>
-        <figure class="frame"><div class="frame__slot" data-label="IMG 04"><img src="img/photos/microdrone.webp" alt="Мікродрон і пульт крупно" loading="lazy" style="object-position:center 80%"><span data-i18n="ph.micro">Мікродрон крупно</span></div></figure>
-        <figure class="frame"><div class="frame__slot" data-label="IMG 05"><img src="img/photos/gear-shelf.webp" alt="Окуляри Skyzone, пульти RadioMaster і мікродрони на полиці" loading="lazy" style="object-position:center 55%"></div></figure>
-        <figure class="frame"><div class="frame__slot" data-label="IMG 06"><img src="img/photos/printers-a.webp" alt="3D-принтери Bambu Lab X1-Carbon і P2S" loading="lazy" style="object-position:center 45%"></div></figure>
+        <figure class="frame"><div class="frame__slot"><video src="img/video/sim-kids.mp4" poster="img/video/sim-kids.webp" muted autoplay loop playsinline preload="metadata" aria-label="Діти тренуються на симуляторі Liftoff"></video></div></figure>
+        <figure class="frame"><div class="frame__slot"><img src="img/photos/microdrone.webp" alt="Мікродрон і пульт крупно" loading="lazy" style="object-position:center 80%"><span data-i18n="ph.micro">Мікродрон крупно</span></div></figure>
+        <figure class="frame"><div class="frame__slot"><img src="img/photos/gear-shelf.webp" alt="Окуляри Skyzone, пульти RadioMaster і мікродрони на полиці" loading="lazy" style="object-position:center 55%"></div></figure>
+        <figure class="frame"><div class="frame__slot"><img src="img/photos/printers-a.webp" alt="3D-принтери Bambu Lab X1-Carbon і P2S" loading="lazy" style="object-position:center 45%"></div></figure>
       </div>
 
       <a class="btn btn--go rv" href="#/trial" data-i18n="cta.long">Записатися на безкоштовне пробне</a>
     </div>
   </section>
 
-  <!-- 03 Напрями -->
+  <!-- Напрями -->
   <section class="view" data-view="courses" hidden>
     <div class="wrap">
       <header class="page-head">
@@ -309,7 +306,7 @@
 
       <div class="courses">
         <article class="course rv">
-          <figure class="frame"><div class="frame__slot" data-label="FPV"><video src="img/video/gate-fly.mp4" poster="img/video/gate-fly.webp" muted autoplay loop playsinline preload="metadata" aria-label="Мікродрон пролітає крізь LED-ворота"></video></div></figure>
+          <figure class="frame"><div class="frame__slot"><video src="img/video/gate-fly.mp4" poster="img/video/gate-fly.webp" muted autoplay loop playsinline preload="metadata" aria-label="Мікродрон пролітає крізь LED-ворота"></video></div></figure>
           <div>
             <h2 data-i18n="fpv.t">FPV-пілотування</h2>
             <p data-i18n="fpv">Від симулятора до польотів на справжніх мікродронах трасою.</p>
@@ -317,7 +314,7 @@
           </div>
         </article>
         <article class="course rv">
-          <figure class="frame"><div class="frame__slot" data-label="3D"><img src="img/photos/printers-b.webp" alt="3D-принтери Bambu Lab у класі" loading="lazy" style="object-position:center 55%"></div></figure>
+          <figure class="frame"><div class="frame__slot"><img src="img/photos/printers-b.webp" alt="3D-принтери Bambu Lab у класі" loading="lazy" style="object-position:center 55%"></div></figure>
           <div>
             <h2 data-i18n="p3d.t">3D-друк</h2>
             <p data-i18n="p3d">Проєктування, друк рам і деталей для дронів на принтерах Bambu Lab.</p>
@@ -325,7 +322,7 @@
           </div>
         </article>
         <article class="course rv">
-          <figure class="frame"><div class="frame__slot" data-label="LAB"><img src="img/photos/drone-parts.webp" alt="Розібраний FPV-дрон на столі" loading="lazy" style="object-position:center"><span data-i18n="ph.lab">Розібраний дрон на столі</span></div></figure>
+          <figure class="frame"><div class="frame__slot"><img src="img/photos/drone-parts.webp" alt="Розібраний FPV-дрон на столі" loading="lazy" style="object-position:center"><span data-i18n="ph.lab">Розібраний дрон на столі</span></div></figure>
           <div>
             <h2 data-i18n="lec.t">Технічні лекції</h2>
             <p data-i18n="lec">Будова дрона і де застосовуються дрони. Проходять у дні занять.</p>
@@ -337,7 +334,7 @@
     </div>
   </section>
 
-  <!-- 04 Пробне, розклад, ціни -->
+  <!-- Пробне, розклад, ціни -->
   <section class="view" data-view="trial" hidden>
     <div class="wrap">
       <header class="page-head">
@@ -348,9 +345,9 @@
 
       <h2 class="vh" data-i18n="home.c2.t">Як проходить пробне</h2>
       <ol class="laps rv">
-        <li><span data-i18n="lap1">Коло 1</span><h3 data-i18n="l1.t">Знайомство з технікою</h3><p data-i18n="l1">Пульт, дрон, FPV-окуляри.</p></li>
-        <li><span data-i18n="lap2">Коло 2</span><h3 data-i18n="l2.t">Симулятор</h3><p data-i18n="l2">Перші вправи, перші падіння (це нормально) і перше вдале коло.</p></li>
-        <li><span data-i18n="lap3">Коло 3</span><h3 data-i18n="l3.t">Політ разом з інструктором</h3><p data-i18n="l3">Якщо дитина вже має базові навички, вона пробує справжній мікродрон разом з інструктором. Якщо ні — спокійно продовжуємо на симуляторі.</p></li>
+        <li><h3 data-i18n="l1.t">Знайомство з технікою</h3><p data-i18n="l1">Пульт, дрон, FPV-окуляри.</p></li>
+        <li><h3 data-i18n="l2.t">Симулятор</h3><p data-i18n="l2">Перші вправи, перші падіння (це нормально) і перше вдале коло.</p></li>
+        <li><h3 data-i18n="l3.t">Політ разом з інструктором</h3><p data-i18n="l3">Якщо дитина вже має базові навички, вона пробує справжній мікродрон разом з інструктором. Якщо ні — спокійно продовжуємо на симуляторі.</p></li>
       </ol>
       <p class="note rv" data-i18n="trial.note">Дорогий дрон одразу не даємо: спочатку навичка. Батьки бачать, як ми працюємо, і можуть поставити інструктору всі питання.</p>
 
@@ -411,7 +408,7 @@
     </div>
   </section>
 
-  <!-- 05 Оренда траси -->
+  <!-- Оренда траси -->
   <section class="view" data-view="rent" hidden>
     <div class="wrap">
       <header class="page-head">
@@ -420,7 +417,7 @@
         <button class="btn btn--go" type="button" data-scroll="rent" data-i18n="cta.rent">Забронювати трасу</button>
       </header>
 
-      <figure class="frame frame--wide rent-hero rv"><div class="frame__slot" data-label="FPV · LAP"><video src="img/video/track-lap.mp4" poster="img/video/track-lap.webp" muted autoplay loop playsinline preload="metadata" aria-label="Коло трасою очима пілота: LED-ворота, кільця й тунель"></video></div></figure>
+      <figure class="frame frame--wide rent-hero rv"><div class="frame__slot"><video src="img/video/track-lap.mp4" poster="img/video/track-lap.webp" muted autoplay loop playsinline preload="metadata" aria-label="Коло трасою очима пілота: LED-ворота, кільця й тунель"></video></div></figure>
 
       <div class="prices rv">
         <div class="price price--hl">
@@ -466,9 +463,9 @@
       </ol>
 
       <ol class="laps rv">
-        <li><span data-i18n="lap1">Коло 1</span><h3 data-i18n="rent.l1.t">Заявка</h3><p data-i18n="rent.l1">Оберіть день і годину в формі нижче.</p></li>
-        <li><span data-i18n="lap2">Коло 2</span><h3 data-i18n="rent.l2.t">Оплата</h3><p data-i18n="rent.l2">Менеджер підтвердить час. Оплатіть щонайменше за дві доби до тренування.</p></li>
-        <li><span data-i18n="lap3">Коло 3</span><h3 data-i18n="rent.l3.t">На трасу</h3><p data-i18n="rent.l3">Інструктор пояснить правила залу — і літаєте.</p></li>
+        <li><h3 data-i18n="rent.l1.t">Заявка</h3><p data-i18n="rent.l1">Оберіть день і годину в формі нижче.</p></li>
+        <li><h3 data-i18n="rent.l2.t">Оплата</h3><p data-i18n="rent.l2">Менеджер підтвердить час. Оплатіть щонайменше за дві доби до тренування.</p></li>
+        <li><h3 data-i18n="rent.l3.t">На трасу</h3><p data-i18n="rent.l3">Інструктор пояснить правила залу — і літаєте.</p></li>
       </ol>
 
       <form class="signup rv" id="rent" novalidate>
@@ -502,14 +499,14 @@
       <p class="note rv" data-i18n="rent.addr">Точну адресу залу надсилаємо після підтвердження бронювання.</p>
 
       <div class="gallery rv">
-        <figure class="frame"><div class="frame__slot" data-label="LAP"><video src="img/video/ring-pass.mp4" poster="img/video/ring-pass.webp" muted autoplay loop playsinline preload="metadata" aria-label="Мікродрон проходить кільце траси"></video></div></figure>
-        <figure class="frame"><div class="frame__slot" data-label="START"><img src="img/photos/pilot-chairs.webp" alt="Крісла пілотів біля старту" loading="lazy" style="object-position:center 60%"></div></figure>
-        <figure class="frame"><div class="frame__slot" data-label="GATE"><img src="img/photos/track-b.webp" alt="Ворота траси з підсвіткою" loading="lazy" style="object-position:center 55%"></div></figure>
+        <figure class="frame"><div class="frame__slot"><video src="img/video/ring-pass.mp4" poster="img/video/ring-pass.webp" muted autoplay loop playsinline preload="metadata" aria-label="Мікродрон проходить кільце траси"></video></div></figure>
+        <figure class="frame"><div class="frame__slot"><img src="img/photos/pilot-chairs.webp" alt="Крісла пілотів біля старту" loading="lazy" style="object-position:center 60%"></div></figure>
+        <figure class="frame"><div class="frame__slot"><img src="img/photos/track-b.webp" alt="Ворота траси з підсвіткою" loading="lazy" style="object-position:center 55%"></div></figure>
       </div>
     </div>
   </section>
 
-  <!-- 06 Змагання -->
+  <!-- Змагання -->
   <section class="view" data-view="races" hidden>
     <div class="wrap">
       <header class="page-head">
@@ -534,20 +531,20 @@
           </ul>
           <p class="meta" data-i18n="races.meta">Категорії 7–12 і 13–17 років · траса з LED-воротами · табло з часом · нагородження</p>
         </div>
-        <figure class="frame frame--tall"><div class="frame__slot" data-label="RACE"><img src="img/photos/race-1710.webp" alt="Змагання Micro Drone Games 17.10" loading="lazy" style="object-position:center 40%"><span data-i18n="ph.race">Фото зі змагань 17.10</span></div></figure>
+        <figure class="frame frame--tall"><div class="frame__slot"><img src="img/photos/race-1710.webp" alt="Змагання Micro Drone Games 17.10" loading="lazy" style="object-position:center 40%"><span data-i18n="ph.race">Фото зі змагань 17.10</span></div></figure>
       </div>
 
       <div class="gallery gallery--race rv">
-        <figure class="frame"><div class="frame__slot" data-label="LIVE 1"><img src="img/photos/track-b.webp" alt="Ворота траси з підсвіткою" loading="lazy" style="object-position:center 55%"><span data-i18n="ph.track">Траса з LED-воротами</span></div></figure>
-        <figure class="frame"><div class="frame__slot" data-label="LIVE 2"><img src="img/photos/awards.webp" alt="Нагородження учасників змагань" loading="lazy" style="object-position:center"><span data-i18n="ph.award">Нагородження</span></div></figure>
-        <figure class="frame"><div class="frame__slot" data-label="LIVE 3"><img src="img/photos/timing-board.webp" alt="Табло з результатами заїздів" loading="lazy" style="object-position:center 25%"><span data-i18n="ph.board">Табло з часом</span></div></figure>
-        <figure class="frame"><div class="frame__slot" data-label="LIVE 4"><video src="img/video/fpv-screens.mp4" poster="img/video/fpv-screens.webp" muted autoplay loop playsinline preload="metadata" aria-label="Екрани з FPV-картинкою пілотів"></video></div></figure>
+        <figure class="frame"><div class="frame__slot"><img src="img/photos/track-b.webp" alt="Ворота траси з підсвіткою" loading="lazy" style="object-position:center 55%"><span data-i18n="ph.track">Траса з LED-воротами</span></div></figure>
+        <figure class="frame"><div class="frame__slot"><img src="img/photos/awards.webp" alt="Нагородження учасників змагань" loading="lazy" style="object-position:center"><span data-i18n="ph.award">Нагородження</span></div></figure>
+        <figure class="frame"><div class="frame__slot"><img src="img/photos/timing-board.webp" alt="Табло з результатами заїздів" loading="lazy" style="object-position:center 25%"><span data-i18n="ph.board">Табло з часом</span></div></figure>
+        <figure class="frame"><div class="frame__slot"><video src="img/video/fpv-screens.mp4" poster="img/video/fpv-screens.webp" muted autoplay loop playsinline preload="metadata" aria-label="Екрани з FPV-картинкою пілотів"></video></div></figure>
       </div>
 
       <div class="gallery rv">
-        <figure class="frame"><div class="frame__slot" data-label="LIVE 5"><video src="img/video/ring-pass.mp4" poster="img/video/ring-pass.webp" muted autoplay loop playsinline preload="metadata" aria-label="Мікродрон проходить кільце траси"></video></div></figure>
-        <figure class="frame"><div class="frame__slot" data-label="LIVE 6"><img src="img/photos/track-glow.webp" alt="Траса з воротами, кільцями й тунелем у підсвітці" loading="lazy" style="object-position:center 60%"></div></figure>
-        <figure class="frame"><div class="frame__slot" data-label="LIVE 7"><img src="img/photos/pilot-chairs.webp" alt="Крісла пілотів біля старту" loading="lazy" style="object-position:center 60%"></div></figure>
+        <figure class="frame"><div class="frame__slot"><video src="img/video/ring-pass.mp4" poster="img/video/ring-pass.webp" muted autoplay loop playsinline preload="metadata" aria-label="Мікродрон проходить кільце траси"></video></div></figure>
+        <figure class="frame"><div class="frame__slot"><img src="img/photos/track-glow.webp" alt="Траса з воротами, кільцями й тунелем у підсвітці" loading="lazy" style="object-position:center 60%"></div></figure>
+        <figure class="frame"><div class="frame__slot"><img src="img/photos/pilot-chairs.webp" alt="Крісла пілотів біля старту" loading="lazy" style="object-position:center 60%"></div></figure>
       </div>
 
       <div class="next rv">
@@ -558,7 +555,7 @@
     </div>
   </section>
 
-  <!-- 06 Команда -->
+  <!-- Команда -->
   <section class="view" data-view="team" hidden>
     <div class="wrap">
       <header class="page-head">
@@ -566,7 +563,7 @@
       </header>
 
       <article class="lead-person rv">
-        <figure class="frame frame--tall"><div class="frame__slot" data-label="CREW 01"><img src="img/photos/team-serhii.webp?v=1" alt="Сергій Ткачук, директор та інструктор" loading="lazy" style="object-position:center 25%"></div></figure>
+        <figure class="frame frame--tall"><div class="frame__slot"><img src="img/photos/team-serhii.webp?v=1" alt="Сергій Ткачук, директор та інструктор" loading="lazy" style="object-position:center 25%"></div></figure>
         <div>
           <h2 data-i18n="serhii">Сергій Ткачук</h2>
           <p class="meta" data-i18n="serhii.role">Директор та інструктор</p>
@@ -577,27 +574,27 @@
 
       <div class="crew rv">
         <div class="member">
-          <figure class="frame"><div class="frame__slot" data-label="CREW 02"><img src="img/photos/team-ivan.webp?v=2" alt="Іван, інструктор" loading="lazy" style="object-position:center 30%"></div></figure>
+          <figure class="frame"><div class="frame__slot"><img src="img/photos/team-ivan.webp?v=2" alt="Іван, інструктор" loading="lazy" style="object-position:center 30%"></div></figure>
           <h3 data-i18n="ivan">Іван</h3><p class="meta" data-i18n="instr">Інструктор</p><p data-i18n="exp.ivan">Досвід: 5 років польотів</p>
         </div>
         <div class="member">
-          <figure class="frame"><div class="frame__slot" data-label="CREW 03"><img src="img/photos/team-illia.webp?v=2" alt="Ілля, інструктор" loading="lazy" style="object-position:center 30%"></div></figure>
+          <figure class="frame"><div class="frame__slot"><img src="img/photos/team-illia.webp?v=2" alt="Ілля, інструктор" loading="lazy" style="object-position:center 30%"></div></figure>
           <h3 data-i18n="illia">Ілля</h3><p class="meta" data-i18n="instr">Інструктор</p><p data-i18n="exp.illia">Досвід: 2 роки польотів</p>
         </div>
         <div class="member">
-          <figure class="frame"><div class="frame__slot" data-label="CREW 04"><img src="img/photos/team-3d.webp?v=1" alt="Сергій, інструктор з 3D-друку" loading="lazy" style="object-position:center 30%"></div></figure>
+          <figure class="frame"><div class="frame__slot"><img src="img/photos/team-3d.webp?v=1" alt="Сергій, інструктор з 3D-друку" loading="lazy" style="object-position:center 30%"></div></figure>
           <h3 data-i18n="serhii.3d">Сергій</h3><p class="meta" data-i18n="instr.3d">Інструктор з 3D-друку</p>
         </div>
         <div class="member">
-          <figure class="frame"><div class="frame__slot" data-label="CREW 05"><img src="img/photos/team-volodymyr-vin.webp?v=1" alt="Володимир, інструктор у Вінниці" loading="lazy" style="object-position:center 30%"></div></figure>
+          <figure class="frame"><div class="frame__slot"><img src="img/photos/team-volodymyr-vin.webp?v=1" alt="Володимир, інструктор у Вінниці" loading="lazy" style="object-position:center 30%"></div></figure>
           <h3 data-i18n="volodia">Володимир</h3><p class="meta" data-i18n="instr.vin">Інструктор у Вінниці</p>
         </div>
         <div class="member">
-          <figure class="frame"><div class="frame__slot" data-label="CREW 06"><img src="img/photos/team-anna.webp?v=2" alt="Анна, PR-менеджер" loading="lazy" style="object-position:center 30%"></div></figure>
+          <figure class="frame"><div class="frame__slot"><img src="img/photos/team-anna.webp?v=2" alt="Анна, PR-менеджер" loading="lazy" style="object-position:center 30%"></div></figure>
           <h3 data-i18n="anna">Анна</h3><p class="meta" data-i18n="pr">PR-менеджер</p>
         </div>
         <div class="member">
-          <figure class="frame"><div class="frame__slot" data-label="CREW 07"><img src="img/photos/team-engineer.webp?v=1" alt="Володимир, інженер" loading="lazy" style="object-position:center 30%"></div></figure>
+          <figure class="frame"><div class="frame__slot"><img src="img/photos/team-engineer.webp?v=1" alt="Володимир, інженер" loading="lazy" style="object-position:center 30%"></div></figure>
           <h3 data-i18n="volodymyr">Володимир</h3><p class="meta" data-i18n="eng">Інженер</p><p data-i18n="eng.p">Розробив систему фіксації часу на наших змаганнях</p>
         </div>
       </div>
@@ -610,7 +607,7 @@
     </div>
   </section>
 
-  <!-- 07 FAQ -->
+  <!-- FAQ -->
   <section class="view" data-view="faq" hidden>
     <div class="wrap">
       <header class="page-head">
@@ -635,7 +632,7 @@
     </div>
   </section>
 
-  <!-- 08 Партнерам -->
+  <!-- Партнерам -->
   <section class="view" data-view="partners" hidden>
     <div class="wrap">
       <header class="page-head">
@@ -654,16 +651,16 @@
       </ul>
 
       <div class="gallery rv">
-        <figure class="frame"><div class="frame__slot" data-label="HUB"><img src="img/photos/tech-explorers.webp" alt="Банер Tech Explorers by Dignitas у навчальному залі" loading="lazy" style="object-position:center 45%"></div><figcaption data-i18n="pp1">Лого партнера в навчальному залі</figcaption></figure>
-        <figure class="frame"><div class="frame__slot" data-label="BRAND"><img src="img/photos/flags-wide.webp" alt="Прапори Free Sky біля траси" loading="lazy" style="object-position:center 55%"></div><figcaption data-i18n="pp2">Прапори біля траси, де може бути ваш бренд</figcaption></figure>
-        <figure class="frame"><div class="frame__slot" data-label="LIVE"><img src="img/photos/race-screens.webp" alt="Екрани з FPV-картинкою на змаганнях" loading="lazy" style="object-position:center 45%"></div><figcaption data-i18n="pp3">Змагання, які дивляться батьки й глядачі</figcaption></figure>
+        <figure class="frame"><div class="frame__slot"><img src="img/photos/tech-explorers.webp" alt="Банер Tech Explorers by Dignitas у навчальному залі" loading="lazy" style="object-position:center 45%"></div><figcaption data-i18n="pp1">Лого партнера в навчальному залі</figcaption></figure>
+        <figure class="frame"><div class="frame__slot"><img src="img/photos/flags-wide.webp" alt="Прапори Free Sky біля траси" loading="lazy" style="object-position:center 55%"></div><figcaption data-i18n="pp2">Прапори біля траси, де може бути ваш бренд</figcaption></figure>
+        <figure class="frame"><div class="frame__slot"><img src="img/photos/race-screens.webp" alt="Екрани з FPV-картинкою на змаганнях" loading="lazy" style="object-position:center 45%"></div><figcaption data-i18n="pp3">Змагання, які дивляться батьки й глядачі</figcaption></figure>
       </div>
 
       <h2 class="rv" data-i18n="fmt.t">Формати співпраці</h2>
       <div class="cards cards--3">
-        <div class="card rv"><span class="card__num">A</span><h3>Classroom Hub</h3><p data-i18n="fmt1">Базова техніка для класу.</p></div>
-        <div class="card rv"><span class="card__num">B</span><h3>Tournament Sponsor</h3><p data-i18n="fmt2">Техніка або призи для змагань.</p></div>
-        <div class="card rv"><span class="card__num">C</span><h3>R&amp;D Partnership</h3><p data-i18n="fmt3">Тестування нової техніки.</p></div>
+        <div class="card rv"><h3 data-i18n="fmt1.t">Техніка для класу</h3><p data-i18n="fmt1">Базова техніка, на якій учні займаються щотижня.</p></div>
+        <div class="card rv"><h3 data-i18n="fmt2.t">Призи для змагань</h3><p data-i18n="fmt2">Техніка або призи для Micro Drone Games.</p></div>
+        <div class="card rv"><h3 data-i18n="fmt3.t">Тестування техніки</h3><p data-i18n="fmt3">Інструктори й учні тестують новинки та дають відгук.</p></div>
       </div>
 
       <h2 class="rv" data-i18n="partners.cta">Написати про партнерство</h2>
@@ -681,13 +678,11 @@
         </div>
         <div class="donate__ways">
           <div class="way way--mono">
-            <span class="way__num">01</span>
             <h3 data-i18n="don.mono.t">Monobank · банка</h3>
             <p data-i18n="don.mono">Будь-якою банківською карткою, Apple Pay або Google Pay. Займає хвилину.</p>
             <a class="btn btn--donate way__go" href="https://send.monobank.ua/jar/9MPHndFcZg" target="_blank" rel="noopener" data-i18n="don.mono.btn">Поповнити банку</a>
           </div>
           <div class="way way--pp">
-            <span class="way__num">02</span>
             <h3>PayPal</h3>
             <p data-i18n="don.pp">Карткою або з акаунта PayPal, у доларах. Введіть суму й натисніть кнопку.</p>
             <div class="donate__act">
@@ -696,7 +691,6 @@
             </div>
           </div>
           <div class="way way--crypto">
-            <span class="way__num">03</span>
             <h3 data-i18n="don.usdt.t">Криптовалюта · USDT</h3>
             <p class="way__net" data-i18n="don.usdt.net">Мережа TRON (TRC-20)</p>
             <img class="way__qr" src="img/donate/usdt-trc20.svg" width="232" height="232" alt="QR-код гаманця USDT TRC-20">
@@ -709,7 +703,7 @@
     </div>
   </section>
 
-  <!-- 09 Контакти -->
+  <!-- Контакти -->
   <section class="view" data-view="contacts" hidden>
     <div class="wrap">
       <header class="page-head">
@@ -729,9 +723,9 @@
 
       <h2 class="rv" data-i18n="cl.t">Так виглядає заняття</h2>
       <div class="gallery rv">
-        <figure class="frame"><div class="frame__slot" data-label="GATE"><video src="img/video/gates-glow.mp4" poster="img/video/gates-glow.webp" muted autoplay loop playsinline preload="metadata" aria-label="LED-ворота траси в залі"></video></div></figure>
-        <figure class="frame"><div class="frame__slot" data-label="SIM"><video src="img/video/sim-kids.mp4" poster="img/video/sim-kids.webp" muted autoplay loop playsinline preload="metadata" aria-label="Двоє дітей літають на симуляторах"></video></div></figure>
-        <figure class="frame"><div class="frame__slot" data-label="WHOOP"><video src="img/video/whoop-hover.mp4" poster="img/video/whoop-hover.webp" muted autoplay loop playsinline preload="metadata" aria-label="Мікродрон висить над підлогою залу"></video></div></figure>
+        <figure class="frame"><div class="frame__slot"><video src="img/video/gates-glow.mp4" poster="img/video/gates-glow.webp" muted autoplay loop playsinline preload="metadata" aria-label="LED-ворота траси в залі"></video></div></figure>
+        <figure class="frame"><div class="frame__slot"><video src="img/video/sim-kids.mp4" poster="img/video/sim-kids.webp" muted autoplay loop playsinline preload="metadata" aria-label="Двоє дітей літають на симуляторах"></video></div></figure>
+        <figure class="frame"><div class="frame__slot"><video src="img/video/whoop-hover.mp4" poster="img/video/whoop-hover.webp" muted autoplay loop playsinline preload="metadata" aria-label="Мікродрон висить над підлогою залу"></video></div></figure>
       </div>
 
       <aside class="donate rv">
@@ -742,13 +736,11 @@
         </div>
         <div class="donate__ways">
           <div class="way way--mono">
-            <span class="way__num">01</span>
             <h3 data-i18n="don.mono.t">Monobank · банка</h3>
             <p data-i18n="don.mono">Будь-якою банківською карткою, Apple Pay або Google Pay. Займає хвилину.</p>
             <a class="btn btn--donate way__go" href="https://send.monobank.ua/jar/9MPHndFcZg" target="_blank" rel="noopener" data-i18n="don.mono.btn">Поповнити банку</a>
           </div>
           <div class="way way--pp">
-            <span class="way__num">02</span>
             <h3>PayPal</h3>
             <p data-i18n="don.pp">Карткою або з акаунта PayPal, у доларах. Введіть суму й натисніть кнопку.</p>
             <div class="donate__act">
@@ -757,7 +749,6 @@
             </div>
           </div>
           <div class="way way--crypto">
-            <span class="way__num">03</span>
             <h3 data-i18n="don.usdt.t">Криптовалюта · USDT</h3>
             <p class="way__net" data-i18n="don.usdt.net">Мережа TRON (TRC-20)</p>
             <img class="way__qr" src="img/donate/usdt-trc20.svg" width="232" height="232" alt="QR-код гаманця USDT TRC-20">
@@ -784,7 +775,7 @@
     </div>
   </section>
 
-  <!-- 10 Наші спонсори та партнери -->
+  <!-- Наші спонсори та партнери -->
   <section class="view" data-view="sponsors" hidden>
     <div class="wrap">
       <header class="page-head">
@@ -794,7 +785,7 @@
 
       <div class="sponsors">
         <article class="sponsor rv">
-          <figure class="frame"><div class="frame__slot frame__slot--logo" data-label="LOGO"><img src="img/photos/dignitas.png" alt="Dignitas Ukraine" loading="lazy"></div></figure>
+          <figure class="frame"><div class="frame__slot frame__slot--logo"><img src="img/photos/dignitas.png" alt="Dignitas Ukraine" loading="lazy"></div></figure>
           <div>
             <p class="tagline">#DignitasUkraine · #TechExplorers</p>
             <h2>Dignitas Ukraine</h2>
@@ -808,7 +799,7 @@
       </div>
 
       <a class="card card--join rv" href="#/partners">
-        <span class="card__num">+</span>
+        
         <h3 data-i18n="sp.join.t">Тут може бути ваш логотип</h3>
         <p data-i18n="sp.join">Дізнайтеся, як стати партнером школи і що ми можемо запропонувати.</p>
       </a>
@@ -821,13 +812,11 @@
         </div>
         <div class="donate__ways">
           <div class="way way--mono">
-            <span class="way__num">01</span>
             <h3 data-i18n="don.mono.t">Monobank · банка</h3>
             <p data-i18n="don.mono">Будь-якою банківською карткою, Apple Pay або Google Pay. Займає хвилину.</p>
             <a class="btn btn--donate way__go" href="https://send.monobank.ua/jar/9MPHndFcZg" target="_blank" rel="noopener" data-i18n="don.mono.btn">Поповнити банку</a>
           </div>
           <div class="way way--pp">
-            <span class="way__num">02</span>
             <h3>PayPal</h3>
             <p data-i18n="don.pp">Карткою або з акаунта PayPal, у доларах. Введіть суму й натисніть кнопку.</p>
             <div class="donate__act">
@@ -836,7 +825,6 @@
             </div>
           </div>
           <div class="way way--crypto">
-            <span class="way__num">03</span>
             <h3 data-i18n="don.usdt.t">Криптовалюта · USDT</h3>
             <p class="way__net" data-i18n="don.usdt.net">Мережа TRON (TRC-20)</p>
             <img class="way__qr" src="img/donate/usdt-trc20.svg" width="232" height="232" alt="QR-код гаманця USDT TRC-20">
@@ -861,7 +849,7 @@
   <p><a href="#/rent" data-i18n="nav.rent">Оренда траси</a> · <a href="#/sponsors" data-i18n="nav.sponsors">Наші спонсори та партнери</a> · <a href="#/partners" data-i18n="nav.partners">Партнерам</a> · <a href="#/contacts" data-i18n="nav.contacts">Контакти</a> · <a href="#/" data-donate data-i18n="don.tag">Підтримати школу</a></p>
 </footer>
 
-<script src="js/i18n.js?v=test-202612082340"></script>
-<script src="js/app.js?v=test-202612082340"></script>
+<script src="js/i18n.js?v=test-202612082350"></script>
+<script src="js/app.js?v=test-202612082350"></script>
 </body>
 </html>
