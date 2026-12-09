@@ -313,7 +313,7 @@ window.FS_I18N = {
     'c.em': 'Email · partnerships',
     'c.ch': 'Telegram channel',
     'place.kyiv': 'Tuesday and Thursday, groups at 16:00, 17:00, 18:00 and 19:00.',
-    'place.vin': 'A new hall with a track and gates. Monday, 17:00–20:00.',
+    'place.vin': 'A new hall with a track and gates. Monday, groups at 17:00 and 18:00.',
     'place.note': 'We send the exact address when you sign up for a class.',
 
     'ph.table': 'Table with drones, controllers and goggles',
