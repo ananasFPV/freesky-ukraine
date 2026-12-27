@@ -38,6 +38,7 @@
     builtW = w; gen++;
     garland.innerHTML = '';
     bulbs = [];
+    if (cat) cat.remove();
     cat = null; catBusy = false;
 
     S = w >= 1000 ? 1.9 : w >= 600 ? 1.5 : 1.15;
@@ -118,51 +119,158 @@
     callCat();
   });
 
-  // ---------- кіт ----------
+  // ---------- кіт-електрик ----------
+  // Мальований кіт у комбінезоні й касці. Ноги рахуються як дволанкові (IK):
+  // лапа в опорі стоїть на дроті нерухомо, у переносі — піднімається дугою.
 
-  var cat = null, catBusy = false, catX = 0;
-  var CAT_SVG =
-    '<svg viewBox="0 0 40 26" aria-hidden="true">' +
-      '<path class="cat__tail" d="M8 15 C3 13 2 8 4 4"/>' +
-      '<line class="cat__leg" x1="11" y1="18" x2="11" y2="25"/>' +
-      '<line class="cat__leg cat__leg--b" x1="14.5" y1="18" x2="14.5" y2="25"/>' +
-      '<line class="cat__leg cat__leg--b" x1="22" y1="18" x2="22" y2="25"/>' +
-      '<line class="cat__leg" x1="25.5" y1="18" x2="25.5" y2="25"/>' +
-      '<ellipse class="cat__body" cx="18" cy="15" rx="11" ry="5.5"/>' +
-      '<g class="cat__head">' +
-        '<path class="cat__body" d="M26.5 8.5 L27 2.5 L30.2 5.6 Q32 5.2 33.8 5.6 L37 2.5 L37.5 8.5 Q38.5 14.5 32 14.8 Q25.5 14.5 26.5 8.5 Z"/>' +
-        '<circle class="cat__eye" cx="30.2" cy="9.3" r="1"/>' +
-        '<circle class="cat__eye" cx="34.6" cy="9.3" r="1"/>' +
-        '<circle class="cat__new" cx="38.6" cy="13.6" r="2.6"/>' +
-      '</g>' +
-    '</svg>';
+  var cat = null, catBusy = false;
+  var FUR = '#f2a541', FUR_D = '#c9761f', LINE = '#4a2a0e', SUIT = '#2f6fe0', SUIT_D = '#1f4aa3', BOOT = '#1b1f2a';
+  var HIP = [-11, -15], SHO = [11, -15], L1 = 8.2, L2 = 8.2, STRIDE = 12, STANCE = 0.62;
+  // ліва задня, ліва передня, права задня, права передня (кроковий хід кота)
+  var LEGS = [
+    { hip: HIP, ph: 0, front: false, far: true },
+    { hip: SHO, ph: 0.25, front: true, far: true },
+    { hip: HIP, ph: 0.5, front: false, far: false },
+    { hip: SHO, ph: 0.75, front: true, far: false }
+  ];
+  var BULB_D = 'M-2.6 4.4 C-5.2 7.5 -4.6 13 0 15 C4.6 13 5.2 7.5 2.6 4.4 Z';
 
-  function makeCat() {
-    var c = document.createElement('div');
-    c.className = 'cat';
-    c.innerHTML = CAT_SVG;
-    garland.appendChild(c);
-    return c;
-  }
-
-  // кіт рухається так, щоб рот (з новою лампочкою) опинився під потрібною лампочкою
-  function walkTo(c, x, g0) {
-    var left = x < catX;
-    c.classList.toggle('is-left', left);
-    c.classList.add('is-walking');
-    var dist = Math.abs(x - catX);
-    var from = catX;
-    catX = x;
-    var a = c.animate([
-      { transform: 'translateX(' + from + 'px)' },
-      { transform: 'translateX(' + x + 'px)' }
-    ], { duration: Math.max(300, dist / 110 * 1000), easing: 'linear', fill: 'forwards' });
-    return new Promise(function (r) { a.onfinish = r; }).then(function () {
-      c.classList.remove('is-walking');
-      if (g0 !== gen) throw new Error('rebuilt');
+  function Cat() {
+    var svg = el('svg', { class: 'cat', 'aria-hidden': 'true', width: 1, height: 1 }, garland);
+    this.root = el('g', {}, svg);
+    var r = this.root, self = this;
+    this.legs = LEGS.map(function (L) {
+      if (!L.far) return null;
+      return self.leg(r, L);
     });
+    this.tail = el('g', {}, r);
+    el('path', { d: 'M-14 -20 C-22 -21 -26 -29 -22 -36', fill: 'none', stroke: LINE, 'stroke-width': 5, 'stroke-linecap': 'round' }, this.tail);
+    el('path', { d: 'M-14 -20 C-22 -21 -26 -29 -22 -36', fill: 'none', stroke: FUR, 'stroke-width': 3.6, 'stroke-linecap': 'round' }, this.tail);
+    el('path', { d: 'M-21.5 -23.6 l1 -1.8 M-24.3 -28.5 l1.9 -.7 M-23.7 -33.2 l1.8 .3', stroke: FUR_D, 'stroke-width': 1.2, 'stroke-linecap': 'round' }, this.tail);
+    this.body = el('g', {}, r);
+    var b = this.body;
+    el('ellipse', { cx: 0, cy: -19, rx: 16, ry: 8, fill: FUR, stroke: LINE, 'stroke-width': 0.8 }, b);
+    el('path', { d: 'M-6 -26.5 q2 2 0 3.5 M-1 -27 q2 2 0 3.5', fill: 'none', stroke: FUR_D, 'stroke-width': 1.2, 'stroke-linecap': 'round' }, b);
+    // комбінезон: штани, нагрудник, лямка, ґудзики, кишеня з ключем
+    el('path', { d: 'M-15.6 -21 Q0 -18 15.6 -21 Q16 -11 0 -11 Q-16 -11 -15.6 -21 Z', fill: SUIT, stroke: LINE, 'stroke-width': 0.8 }, b);
+    el('path', { d: 'M6.5 -20 L7.5 -26.5 L14.5 -25.5 L15.6 -20.5 Z', fill: SUIT, stroke: LINE, 'stroke-width': 0.8 }, b);
+    el('path', { d: 'M8 -26.3 Q-1 -30 -10 -24', fill: 'none', stroke: SUIT_D, 'stroke-width': 1.8, 'stroke-linecap': 'round' }, b);
+    el('circle', { cx: 8.6, cy: -25.4, r: 0.9, fill: '#ffd23f' }, b);
+    el('circle', { cx: 13.6, cy: -24.8, r: 0.9, fill: '#ffd23f' }, b);
+    el('path', { d: 'M-13 -14.5 h6 v-4.5 h-6 Z', fill: SUIT_D }, b);
+    el('path', { d: 'M-10.6 -18.8 v-6.4 m-1.6 -1 a1.8 1.8 0 1 0 3.2 0', fill: 'none', stroke: '#aab4c4', 'stroke-width': 1.3, 'stroke-linecap': 'round' }, b);
+    el('path', { d: 'M-2 -11.6 v-6 M4 -11.4 v-6', stroke: '#ffb547', 'stroke-width': 0.8, 'stroke-dasharray': '1 1' }, b);
+
+    this.near = LEGS.map(function (L) { return L.far ? null : self.leg(r, L); });
+
+    this.head = el('g', {}, r);
+    var h = this.head;
+    el('circle', { cx: 19, cy: -27, r: 8, fill: FUR, stroke: LINE, 'stroke-width': 0.8 }, h);
+    el('path', { d: 'M14.5 -25 q2 -.6 3 .8 M15 -28 q2 -.6 3 .8', fill: 'none', stroke: FUR_D, 'stroke-width': 1, 'stroke-linecap': 'round' }, h);
+    el('ellipse', { cx: 25, cy: -24, rx: 3.8, ry: 2.8, fill: '#fff3e0', stroke: LINE, 'stroke-width': 0.6 }, h);
+    el('path', { d: 'M27.3 -26 l1.8 -.2 -.8 1.4 Z', fill: '#ff7aa8' }, h);
+    el('path', { d: 'M28.2 -24.6 q-.8 1.4 -2.2 .8', fill: 'none', stroke: LINE, 'stroke-width': 0.6 }, h);
+    el('ellipse', { cx: 22.4, cy: -28.2, rx: 1.5, ry: 2, fill: '#1b1f2a' }, h);
+    el('circle', { cx: 22.9, cy: -28.9, r: 0.55, fill: '#fff' }, h);
+    el('ellipse', { cx: 20.5, cy: -24.2, rx: 1.6, ry: 1, fill: '#ff7aa8', opacity: 0.5 }, h);
+    el('path', { d: 'M27 -23.8 l6 -1.2 M27 -22.8 l6 .6', stroke: '#e8edf5', 'stroke-width': 0.4, 'stroke-linecap': 'round' }, h);
+    // каска з ліхтариком, вуха стирчать крізь неї
+    el('path', { d: 'M11 -30.5 Q11.5 -39 19 -39.5 Q26.5 -39 27 -30.5 Z', fill: '#ffcf33', stroke: '#7a5a00', 'stroke-width': 0.7 }, h);
+    el('path', { d: 'M18.5 -39.3 v8.6', stroke: '#e0ac10', 'stroke-width': 1.4 }, h);
+    el('rect', { x: 9.6, y: -31.4, width: 21, height: 2.2, rx: 1.1, fill: '#ffcf33', stroke: '#7a5a00', 'stroke-width': 0.7 }, h);
+    el('circle', { cx: 25.6, cy: -34.4, r: 4.5, fill: '#2fd9ff', opacity: 0.25 }, h);
+    el('circle', { cx: 25.6, cy: -34.4, r: 1.7, fill: '#bff4ff', stroke: '#7a5a00', 'stroke-width': 0.5 }, h);
+    el('path', { d: 'M13 -37 L13.4 -43 L17 -38.6 Z', fill: FUR_D, stroke: LINE, 'stroke-width': 0.7, 'stroke-linejoin': 'round' }, h);
+    el('path', { d: 'M20.5 -39.3 L23.6 -44.5 L25.4 -37.6 Z', fill: FUR, stroke: LINE, 'stroke-width': 0.7, 'stroke-linejoin': 'round' }, h);
+    el('path', { d: 'M21.8 -39.2 L23.4 -42.4 L24.3 -38.4 Z', fill: '#ff9cbf' }, h);
+    // нова лампочка в зубах
+    this.carry = el('path', { d: BULB_D, transform: 'translate(29.5 -23.5) rotate(-70) scale(.75)', stroke: LINE, 'stroke-width': 0.6 }, h);
+
+    this.x = 0; this.dir = 1; this.amp = 0; this.p = 0; this.t = 0;
+    this.target = null; this.reach = 0; this.reachTo = 0;
+    this.K = S * 0.7;
+    this.v = 125;
+    this.T = STRIDE * this.K / (STANCE * this.v);
+    this.tick = this.tick.bind(this);
+    this.raf = requestAnimationFrame(this.tick);
   }
-  function mouthAt(bx, left) { return left ? bx - 2 : bx - 38; }
+
+  Cat.prototype.leg = function (parent, L) {
+    var g = el('g', {}, parent);
+    var col = L.far ? SUIT_D : SUIT;
+    return {
+      L: L,
+      path: el('path', { fill: 'none', stroke: col, 'stroke-width': 4.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g),
+      cuff: el('path', { fill: 'none', stroke: L.far ? '#c98a1a' : '#ffb547', 'stroke-width': 1.1 }, g),
+      boot: el('ellipse', { rx: 3.4, ry: 2.1, fill: L.far ? '#11141c' : BOOT }, g)
+    };
+  };
+
+  Cat.prototype.walkTo = function (x) {
+    var self = this;
+    return new Promise(function (res) { self.target = x; self.done = res; });
+  };
+
+  Cat.prototype.tick = function (now) {
+    var dt = Math.min(0.05, (now - (this.t || now)) / 1000);
+    this.t = now;
+    var K = this.K, moving = this.target !== null;
+    if (moving) {
+      var dx = this.target - this.x;
+      if (Math.abs(dx) < 1.5) { moving = false; this.x = this.target; this.target = null; var d = this.done; this.done = null; d && d(); }
+      else this.dir = dx > 0 ? 1 : -1;
+    }
+    this.amp += ((moving ? 1 : 0) - this.amp) * Math.min(1, dt * 9);
+    if (moving) {
+      var step = Math.min(Math.abs(this.target - this.x), this.v * this.amp * dt + 0.2);
+      this.x += this.dir * step;
+    }
+    this.p = (this.p + (dt / this.T) * this.amp) % 1;
+    this.reach += (this.reachTo - this.reach) * Math.min(1, dt * 10);
+
+    var dir = this.dir, x0 = this.x, self = this;
+    function gnd(lx) { return wireY(x0 + dir * K * lx) / K; }
+    var bodyY = (gnd(HIP[0]) + gnd(SHO[0])) / 2;
+    var bob = -0.9 * Math.abs(Math.sin(this.p * Math.PI * 2)) * this.amp;
+    var tilt = Math.atan2(gnd(SHO[0]) - gnd(HIP[0]), SHO[0] - HIP[0]) * 57.3;
+    this.root.setAttribute('transform', 'translate(' + x0.toFixed(1) + ' 0) scale(' + (dir * K).toFixed(3) + ' ' + K.toFixed(3) + ')');
+    var bt = 'translate(0 ' + (bodyY + bob).toFixed(2) + ') rotate(' + tilt.toFixed(1) + ')';
+    this.body.setAttribute('transform', bt);
+    this.tail.setAttribute('transform', bt + ' rotate(' + (Math.sin(now / 420) * 9).toFixed(1) + ' -14 -20)');
+    this.head.setAttribute('transform', bt + ' translate(0 ' + (-bob * 0.4).toFixed(2) + ') rotate(' + (this.reach * 26).toFixed(1) + ' 14 -23)');
+
+    [this.legs, this.near].forEach(function (set) {
+      set.forEach(function (lg) {
+        if (!lg) return;
+        var L = lg.L, ph = (self.p + L.ph) % 1, fx, lift;
+        if (ph < STANCE) { fx = STRIDE * (0.5 - ph / STANCE); lift = 0; }
+        else { var u = (ph - STANCE) / (1 - STANCE), e = u * u * (3 - 2 * u); fx = STRIDE * (-0.5 + e); lift = 4.5 * Math.sin(Math.PI * u); }
+        fx = L.hip[0] + (L.front ? 1 : 0) + fx * self.amp;
+        var fy = gnd(fx) - lift * self.amp - 1.6;
+        var hx = L.hip[0], hy = L.hip[1] + bodyY + bob;
+        var vx = fx - hx, vy = fy - hy, dd = Math.sqrt(vx * vx + vy * vy);
+        dd = Math.max(2, Math.min(L1 + L2 - 0.05, dd));
+        var a = Math.acos((L1 * L1 + dd * dd - L2 * L2) / (2 * L1 * dd)), base = Math.atan2(vy, vx);
+        var ang = L.front ? base - a * 0.6 : base + a;
+        var kx = hx + L1 * Math.cos(ang), ky = hy + L1 * Math.sin(ang);
+        var fx2 = kx + L2 * ((fx - kx) / Math.hypot(fx - kx, fy - ky)), fy2 = ky + L2 * ((fy - ky) / Math.hypot(fx - kx, fy - ky));
+        lg.path.setAttribute('d', 'M' + hx.toFixed(2) + ' ' + hy.toFixed(2) + ' L' + kx.toFixed(2) + ' ' + ky.toFixed(2) + ' L' + fx2.toFixed(2) + ' ' + fy2.toFixed(2));
+        var cx = kx + (fx2 - kx) * 0.72, cy = ky + (fy2 - ky) * 0.72;
+        lg.cuff.setAttribute('d', 'M' + (cx - 2.6).toFixed(2) + ' ' + cy.toFixed(2) + ' h5.2');
+        lg.boot.setAttribute('cx', (fx2 + 1.4).toFixed(2));
+        lg.boot.setAttribute('cy', (fy2 + 0.4).toFixed(2));
+      });
+    });
+    this.raf = requestAnimationFrame(this.tick);
+  };
+
+  Cat.prototype.remove = function () {
+    cancelAnimationFrame(this.raf);
+    this.root.ownerSVGElement.remove();
+  };
+
+  // рот кота (у світових px) ≈ x + dir * 30K; ставимо його над лампочкою
+  function standAt(b, dir) { return b.x - dir * 27 * cat.K; }
 
   function callCat() {
     if (catBusy) return;
@@ -176,14 +284,13 @@
       });
       return;
     }
-    var W = builtW;
     var first = bulbs.filter(function (b) { return b.broken; })[0];
-    var fromLeft = first.x < W / 2;
-    catX = fromLeft ? -50 : W + 10;
+    var fromLeft = first.x < builtW / 2;
     wait(900).then(function () {
       if (g0 !== gen) throw new Error('rebuilt');
-      cat = makeCat();
-      cat.style.transform = 'translateX(' + catX + 'px)';
+      cat = new Cat();
+      cat.x = fromLeft ? -40 * cat.K : builtW + 40 * cat.K;
+      cat.dir = fromLeft ? 1 : -1;
       return loop(g0);
     }).catch(function () {}).then(function () {
       if (g0 === gen) { if (cat) cat.remove(); cat = null; catBusy = false; }
@@ -191,26 +298,26 @@
   }
 
   function loop(g0) {
+    if (g0 !== gen) return Promise.reject(new Error('rebuilt'));
     var todo = bulbs.filter(function (b) { return b.broken; });
     if (!todo.length) {
-      var exitLeft = catX < builtW / 2;
-      return walkTo(cat, exitLeft ? -60 : builtW + 20, g0);
+      var exitLeft = cat.x < builtW / 2;
+      return cat.walkTo(exitLeft ? -45 * cat.K : builtW + 45 * cat.K);
     }
-    var cx = catX + 20;
-    todo.sort(function (a, b) { return Math.abs(a.x - cx) - Math.abs(b.x - cx); });
+    todo.sort(function (a, b) { return Math.abs(a.x - cat.x) - Math.abs(b.x - cat.x); });
     var b = todo[0];
-    var left = b.x < cx;
-    cat.classList.remove('is-empty');
-    cat.querySelector('.cat__new').setAttribute('fill', b.color);
-    return walkTo(cat, mouthAt(b.x, left), g0)
-      .then(function () { cat.classList.add('is-reach'); return wait(450); })
+    var dir = b.x >= cat.x ? 1 : -1;
+    cat.carry.setAttribute('fill', b.color);
+    cat.carry.style.opacity = 1;
+    return cat.walkTo(standAt(b, dir))
+      .then(function () { cat.reachTo = 1; return wait(420); })
       .then(function () {
         if (g0 !== gen) throw new Error('rebuilt');
         fix(b);
-        cat.classList.add('is-empty');
-        return wait(350);
+        cat.carry.style.opacity = 0;
+        return wait(300);
       })
-      .then(function () { cat.classList.remove('is-reach'); return wait(250); })
+      .then(function () { cat.reachTo = 0; return wait(300); })
       .then(function () { return loop(g0); });
   }
 

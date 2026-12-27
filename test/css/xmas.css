@@ -10,17 +10,21 @@ html.xmas .xmas-only { display: flex; }
   position: absolute; left: 0; right: 0; top: 100%; z-index: 5;
   height: 26px; pointer-events: none;
 }
-.garland svg { display: block; width: 100%; height: 26px; overflow: visible; }
+.garland > svg:first-child { display: block; width: 100%; height: 100%; overflow: visible; }
 .garland__wire { fill: none; stroke: #2a3448; stroke-width: 1.2; }
 .bulb { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .bulb__hit { fill: transparent; }
-.bulb__cap { fill: #3a4459; }
+.bulb__cap { fill: #5a657c; }
 .bulb__glass, .bulb__halo {
   animation: gate var(--gp, 2.8s) linear infinite;
   animation-delay: calc(var(--i) * 90ms);
 }
 .bulb__halo { opacity: .12; animation-name: gate-halo; }
 .bulb__shard { fill: #4a5468; opacity: 0; }
+.bulb__shine { stroke: rgba(255, 255, 255, .7); stroke-width: .9; stroke-linecap: round; }
+.bulb.is-broken .bulb__shine { opacity: 0; }
+.bulb__ring { stroke: #232b3b; stroke-width: .6; }
+.bulb__cap { stroke: #232b3b; stroke-width: .4; }
 
 /* хвиля, як вогні воріт на старті */
 @keyframes gate {
@@ -52,26 +56,12 @@ html.xmas .xmas-only { display: flex; }
 }
 @keyframes pop { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
 
-/* --- кіт-електрик --- */
+/* --- кіт-електрик (малюється й анімується в js/xmas.js) --- */
 
 .cat {
-  position: absolute; left: 0; top: -21px; width: 40px; height: 26px;
-  pointer-events: none; will-change: transform;
+  position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .55));
 }
-.cat svg { display: block; width: 40px; height: 26px; overflow: visible; filter: drop-shadow(0 0 3px rgba(47, 217, 255, .45)); }
-.cat.is-left svg { transform: scaleX(-1); }
-.cat__body { fill: #141b2a; stroke: var(--led); stroke-width: 1.1; stroke-linejoin: round; }
-.cat__eye { fill: var(--go); }
-.cat__leg { stroke: var(--led); stroke-width: 2; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 0; }
-.cat.is-walking .cat__leg { animation: paw .36s ease-in-out infinite alternate; }
-.cat.is-walking .cat__leg--b { animation-delay: -.18s; }
-.cat__tail { fill: none; stroke: var(--led); stroke-width: 1.6; stroke-linecap: round; transform-box: fill-box; transform-origin: 100% 100%; animation: tail 1.6s ease-in-out infinite alternate; }
-.cat__head { transform-box: view-box; transform-origin: 30px 14px; transition: transform .25s var(--ease); }
-.cat.is-reach .cat__head { transform: rotate(14deg) translateY(2px); }
-.cat__new { transition: opacity .2s; }
-.cat.is-empty .cat__new { opacity: 0; }
-@keyframes paw { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
-@keyframes tail { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
 
 /* --- сніг --- */
 
