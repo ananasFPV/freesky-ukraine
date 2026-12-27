@@ -30,7 +30,7 @@
   garland.setAttribute('aria-hidden', 'true');
   topbar.appendChild(garland);
 
-  var bulbs = [], builtW = 0, gen = 0;
+  var bulbs = [], builtW = 0, gen = 0, S = 1, STEP = 40, SAG = 6;
 
   function build() {
     var w = topbar.clientWidth;
@@ -40,10 +40,13 @@
     bulbs = [];
     cat = null; catBusy = false;
 
-    var step = w < 600 ? 34 : 46;
+    S = w >= 1000 ? 1.9 : w >= 600 ? 1.5 : 1.15;
+    var step = 37 * S;
     var n = Math.max(6, Math.floor(w / step));
     step = w / n;
-    var svg = el('svg', { viewBox: '0 0 ' + w + ' 26', preserveAspectRatio: 'none' }, garland);
+    STEP = step; SAG = 6 * S;
+    garland.style.height = Math.round(SAG + 17 * S) + 'px';
+    var svg = el('svg', { viewBox: '0 0 ' + w + ' ' + Math.round(SAG + 17 * S), preserveAspectRatio: 'none' }, garland);
     var defs = el('defs', {}, svg);
     COLORS.forEach(function (c, i) {
       var g = el('radialGradient', { id: 'gh' + i }, defs);
@@ -54,27 +57,35 @@
     var dPath = 'M0 0';
     for (var i = 0; i < n; i++) {
       var x0 = i * step, x1 = x0 + step;
-      dPath += ' Q' + (x0 + step / 2) + ' 10 ' + x1 + ' 0';
+      dPath += ' Q' + (x0 + step / 2) + ' ' + (2 * SAG) + ' ' + x1 + ' 0';
     }
-    el('path', { d: dPath, class: 'garland__wire' }, svg);
+    el('path', { d: dPath, class: 'garland__wire', 'stroke-width': (0.9 * S).toFixed(2) }, svg);
     garland.style.setProperty('--gp', Math.max(2.4, n * 0.09 + 1.2).toFixed(2) + 's');
 
     for (var j = 0; j < n; j++) {
       var x = j * step + step / 2, ci = j % COLORS.length;
-      var g = el('g', { class: 'bulb', transform: 'translate(' + x.toFixed(1) + ' 5)', style: '--i:' + j }, svg);
-      el('circle', { class: 'bulb__halo', cx: 0, cy: 9, r: 11, fill: 'url(#gh' + ci + ')' }, g);
-      el('ellipse', { class: 'bulb__glass', cx: 0, cy: 9.5, rx: 3.4, ry: 5, fill: COLORS[ci] }, g);
-      el('path', { class: 'bulb__shard', d: 'M-3 5 L-2.4 8.5 L-1 6.8 L0.4 9.6 L1.6 7 L3 8.2 L3 5 Z' }, g);
-      el('rect', { class: 'bulb__cap', x: -2.6, y: 0, width: 5.2, height: 5, rx: 1 }, g);
-      el('circle', { class: 'bulb__hit', cx: 0, cy: 8, r: step < 40 ? 15 : 13 }, g);
-      bulbs.push({ g: g, x: x, color: COLORS[ci], broken: false });
+      var g = el('g', { class: 'bulb', transform: 'translate(' + x.toFixed(1) + ' ' + SAG.toFixed(1) + ') scale(' + S + ')', style: '--i:' + j }, svg);
+      el('circle', { class: 'bulb__halo', cx: 0, cy: 10, r: 11, fill: 'url(#gh' + ci + ')' }, g);
+      el('path', { class: 'bulb__glass', d: 'M-2.6 4.4 C-5.2 7.5 -4.6 13 0 15 C4.6 13 5.2 7.5 2.6 4.4 Z', fill: COLORS[ci] }, g);
+      el('path', { class: 'bulb__shine', d: 'M-1.9 7 C-2.8 9 -2.6 11 -1.6 12.2', fill: 'none' }, g);
+      el('path', { class: 'bulb__shard', d: 'M-2.6 4.4 L-2.9 7.6 L-1.3 6.2 L0.2 8.8 L1.4 6.4 L2.9 7.4 L2.6 4.4 Z' }, g);
+      el('rect', { class: 'bulb__cap', x: -2.7, y: 0, width: 5.4, height: 5, rx: 0.9 }, g);
+      el('path', { class: 'bulb__ring', d: 'M-2.7 1.8 H2.7 M-2.7 3.4 H2.7' }, g);
+      el('circle', { class: 'bulb__hit', cx: 0, cy: 8, r: 13 }, g);
+      bulbs.push({ g: g, x: x, y: SAG + 10 * S, color: COLORS[ci], broken: false });
     }
+  }
+
+  // висота дроту в точці x (для лап кота)
+  function wireY(x) {
+    var t = x / STEP; t -= Math.floor(t);
+    return 2 * t * (1 - t) * 2 * SAG;
   }
 
   function burst(b) {
     var pop = document.createElement('i');
     pop.className = 'garland__pop';
-    pop.style.left = b.x + 'px'; pop.style.top = '14px';
+    pop.style.left = b.x + 'px'; pop.style.top = b.y + 'px';
     pop.style.background = 'radial-gradient(' + b.color + ', transparent 65%)';
     garland.appendChild(pop);
     setTimeout(function () { pop.remove(); }, 400);
@@ -82,7 +93,7 @@
     for (var k = 0; k < 6; k++) {
       var s = document.createElement('i');
       s.className = 'garland__bit';
-      s.style.left = b.x + 'px'; s.style.top = '14px';
+      s.style.left = b.x + 'px'; s.style.top = b.y + 'px';
       s.style.background = b.color;
       garland.appendChild(s);
       var dx = (Math.random() - 0.5) * 70, dy = 40 + Math.random() * 70, rot = (Math.random() - 0.5) * 720;
