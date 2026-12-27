@@ -56,12 +56,20 @@ html.xmas .xmas-only { display: flex; }
 }
 @keyframes pop { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
 
-/* --- кіт-електрик (малюється й анімується в js/xmas.js) --- */
+/* --- кіт-будівельник на дроні (рух рахує js/xmas.js) --- */
 
-.cat {
-  position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none;
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .55));
+.flycat { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; will-change: transform; }
+.flycat__in { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.flycat__cat { position: absolute; max-width: none; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .5)); }
+.flycat__drone {
+  position: absolute; display: block;
+  background: url(../img/drone/hover.webp) 0 0 / 1600% 100% no-repeat;
+  animation: flycat-props .42s steps(15) infinite;
 }
+@keyframes flycat-props { to { background-position-x: 100%; } }
+.flycat__bulb { position: absolute; left: 0; top: 0; overflow: visible; fill: currentColor; transition: opacity .15s; }
+.flycat__halo { fill: currentColor; opacity: .35; filter: blur(3px); }
+.flycat__bulb.is-empty { opacity: 0; }
 
 /* --- сніг --- */
 

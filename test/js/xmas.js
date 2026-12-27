@@ -1,6 +1,6 @@
 // Новорічне оформлення (з 1 грудня по 14 січня; ?xmas=1 вмикає будь-коли, ?xmas=0 вимикає).
 // Гірлянда-траса під верхньою панеллю: лампочки біжать хвилею, по кліку чи тапу лопаються,
-// приходить кіт і міняє їх. Сніг падає й накопичується внизу, його можна змести пальцем чи мишею.
+// прилітає кіт-будівельник на дроні й міняє їх. Сніг падає й накопичується внизу, його можна змести пальцем чи мишею.
 (function () {
   'use strict';
 
@@ -119,158 +119,73 @@
     callCat();
   });
 
-  // ---------- кіт-електрик ----------
-  // Мальований кіт у комбінезоні й касці. Ноги рахуються як дволанкові (IK):
-  // лапа в опорі стоїть на дроті нерухомо, у переносі — піднімається дугою.
+  // ---------- кіт-будівельник на дроні ----------
+  // Справжній кіт у касці й жилеті (img/drone/cat.webp) сидить на нашому дроні з Blender.
+  // Прилітає, підносить у лапі нову лампочку точно на місце розбитої, і летить далі.
 
   var cat = null, catBusy = false;
-  var FUR = '#f2a541', FUR_D = '#c9761f', LINE = '#4a2a0e', SUIT = '#2f6fe0', SUIT_D = '#1f4aa3', BOOT = '#1b1f2a';
-  var HIP = [-11, -15], SHO = [11, -15], L1 = 8.2, L2 = 8.2, STRIDE = 12, STANCE = 0.62;
-  // ліва задня, ліва передня, права задня, права передня (кроковий хід кота)
-  var LEGS = [
-    { hip: HIP, ph: 0, front: false, far: true },
-    { hip: SHO, ph: 0.25, front: true, far: true },
-    { hip: HIP, ph: 0.5, front: false, far: false },
-    { hip: SHO, ph: 0.75, front: true, far: false }
-  ];
   var BULB_D = 'M-2.6 4.4 C-5.2 7.5 -4.6 13 0 15 C4.6 13 5.2 7.5 2.6 4.4 Z';
+  var GLASS = [0.886, 0.095];   // де в лапі кота на фото стоїть цоколь лампочки (частки ширини й висоти)
 
-  function Cat() {
-    var svg = el('svg', { class: 'cat', 'aria-hidden': 'true', width: 1, height: 1 }, garland);
-    this.root = el('g', {}, svg);
-    var r = this.root, self = this;
-    this.legs = LEGS.map(function (L) {
-      if (!L.far) return null;
-      return self.leg(r, L);
-    });
-    this.tail = el('g', {}, r);
-    el('path', { d: 'M-14 -20 C-22 -21 -26 -29 -22 -36', fill: 'none', stroke: LINE, 'stroke-width': 5, 'stroke-linecap': 'round' }, this.tail);
-    el('path', { d: 'M-14 -20 C-22 -21 -26 -29 -22 -36', fill: 'none', stroke: FUR, 'stroke-width': 3.6, 'stroke-linecap': 'round' }, this.tail);
-    el('path', { d: 'M-21.5 -23.6 l1 -1.8 M-24.3 -28.5 l1.9 -.7 M-23.7 -33.2 l1.8 .3', stroke: FUR_D, 'stroke-width': 1.2, 'stroke-linecap': 'round' }, this.tail);
-    this.body = el('g', {}, r);
-    var b = this.body;
-    el('ellipse', { cx: 0, cy: -19, rx: 16, ry: 8, fill: FUR, stroke: LINE, 'stroke-width': 0.8 }, b);
-    el('path', { d: 'M-6 -26.5 q2 2 0 3.5 M-1 -27 q2 2 0 3.5', fill: 'none', stroke: FUR_D, 'stroke-width': 1.2, 'stroke-linecap': 'round' }, b);
-    // комбінезон: штани, нагрудник, лямка, ґудзики, кишеня з ключем
-    el('path', { d: 'M-15.6 -21 Q0 -18 15.6 -21 Q16 -11 0 -11 Q-16 -11 -15.6 -21 Z', fill: SUIT, stroke: LINE, 'stroke-width': 0.8 }, b);
-    el('path', { d: 'M6.5 -20 L7.5 -26.5 L14.5 -25.5 L15.6 -20.5 Z', fill: SUIT, stroke: LINE, 'stroke-width': 0.8 }, b);
-    el('path', { d: 'M8 -26.3 Q-1 -30 -10 -24', fill: 'none', stroke: SUIT_D, 'stroke-width': 1.8, 'stroke-linecap': 'round' }, b);
-    el('circle', { cx: 8.6, cy: -25.4, r: 0.9, fill: '#ffd23f' }, b);
-    el('circle', { cx: 13.6, cy: -24.8, r: 0.9, fill: '#ffd23f' }, b);
-    el('path', { d: 'M-13 -14.5 h6 v-4.5 h-6 Z', fill: SUIT_D }, b);
-    el('path', { d: 'M-10.6 -18.8 v-6.4 m-1.6 -1 a1.8 1.8 0 1 0 3.2 0', fill: 'none', stroke: '#aab4c4', 'stroke-width': 1.3, 'stroke-linecap': 'round' }, b);
-    el('path', { d: 'M-2 -11.6 v-6 M4 -11.4 v-6', stroke: '#ffb547', 'stroke-width': 0.8, 'stroke-dasharray': '1 1' }, b);
-
-    this.near = LEGS.map(function (L) { return L.far ? null : self.leg(r, L); });
-
-    this.head = el('g', {}, r);
-    var h = this.head;
-    el('circle', { cx: 19, cy: -27, r: 8, fill: FUR, stroke: LINE, 'stroke-width': 0.8 }, h);
-    el('path', { d: 'M14.5 -25 q2 -.6 3 .8 M15 -28 q2 -.6 3 .8', fill: 'none', stroke: FUR_D, 'stroke-width': 1, 'stroke-linecap': 'round' }, h);
-    el('ellipse', { cx: 25, cy: -24, rx: 3.8, ry: 2.8, fill: '#fff3e0', stroke: LINE, 'stroke-width': 0.6 }, h);
-    el('path', { d: 'M27.3 -26 l1.8 -.2 -.8 1.4 Z', fill: '#ff7aa8' }, h);
-    el('path', { d: 'M28.2 -24.6 q-.8 1.4 -2.2 .8', fill: 'none', stroke: LINE, 'stroke-width': 0.6 }, h);
-    el('ellipse', { cx: 22.4, cy: -28.2, rx: 1.5, ry: 2, fill: '#1b1f2a' }, h);
-    el('circle', { cx: 22.9, cy: -28.9, r: 0.55, fill: '#fff' }, h);
-    el('ellipse', { cx: 20.5, cy: -24.2, rx: 1.6, ry: 1, fill: '#ff7aa8', opacity: 0.5 }, h);
-    el('path', { d: 'M27 -23.8 l6 -1.2 M27 -22.8 l6 .6', stroke: '#e8edf5', 'stroke-width': 0.4, 'stroke-linecap': 'round' }, h);
-    // каска з ліхтариком, вуха стирчать крізь неї
-    el('path', { d: 'M11 -30.5 Q11.5 -39 19 -39.5 Q26.5 -39 27 -30.5 Z', fill: '#ffcf33', stroke: '#7a5a00', 'stroke-width': 0.7 }, h);
-    el('path', { d: 'M18.5 -39.3 v8.6', stroke: '#e0ac10', 'stroke-width': 1.4 }, h);
-    el('rect', { x: 9.6, y: -31.4, width: 21, height: 2.2, rx: 1.1, fill: '#ffcf33', stroke: '#7a5a00', 'stroke-width': 0.7 }, h);
-    el('circle', { cx: 25.6, cy: -34.4, r: 4.5, fill: '#2fd9ff', opacity: 0.25 }, h);
-    el('circle', { cx: 25.6, cy: -34.4, r: 1.7, fill: '#bff4ff', stroke: '#7a5a00', 'stroke-width': 0.5 }, h);
-    el('path', { d: 'M13 -37 L13.4 -43 L17 -38.6 Z', fill: FUR_D, stroke: LINE, 'stroke-width': 0.7, 'stroke-linejoin': 'round' }, h);
-    el('path', { d: 'M20.5 -39.3 L23.6 -44.5 L25.4 -37.6 Z', fill: FUR, stroke: LINE, 'stroke-width': 0.7, 'stroke-linejoin': 'round' }, h);
-    el('path', { d: 'M21.8 -39.2 L23.4 -42.4 L24.3 -38.4 Z', fill: '#ff9cbf' }, h);
-    // нова лампочка в зубах
-    this.carry = el('path', { d: BULB_D, transform: 'translate(29.5 -23.5) rotate(-70) scale(.75)', stroke: LINE, 'stroke-width': 0.6 }, h);
-
-    this.x = 0; this.dir = 1; this.amp = 0; this.p = 0; this.t = 0;
-    this.target = null; this.reach = 0; this.reachTo = 0;
-    this.K = S * 0.7;
-    this.v = 125;
-    this.T = STRIDE * this.K / (STANCE * this.v);
+  function Flyer() {
+    var k = S / 1.9, Hc = 115 * k, catW = Hc * 141 / 200, box = catW * 1.75;
+    var cl = -GLASS[0] * catW, ct = -GLASS[1] * Hc;
+    var wrap = document.createElement('div');
+    wrap.className = 'flycat';
+    wrap.innerHTML =
+      '<div class="flycat__in">' +
+        '<i class="flycat__drone" style="left:' + (cl + catW * 0.5 - box / 2).toFixed(1) + 'px;top:' + (ct + Hc - box * 0.43).toFixed(1) + 'px;width:' + box.toFixed(1) + 'px;height:' + box.toFixed(1) + 'px"></i>' +
+        '<img class="flycat__cat" src="img/drone/cat.webp" alt="" style="left:' + cl.toFixed(1) + 'px;top:' + ct.toFixed(1) + 'px;width:' + catW.toFixed(1) + 'px;height:' + Hc.toFixed(1) + 'px">' +
+        '<svg class="flycat__bulb" width="1" height="1"><g transform="scale(' + S + ' ' + (-S) + ') translate(0 -9.7)">' +
+          '<circle cx="0" cy="10" r="11" class="flycat__halo"/><path d="' + BULB_D + '"/></g></svg>' +
+      '</div>';
+    garland.appendChild(wrap);
+    this.el = wrap; this.inner = wrap.firstChild;
+    this.bulb = wrap.querySelector('.flycat__bulb');
+    this.x = 0; this.y = 0; this.vx = 0; this.vy = 0; this.dir = 1; this.t = 0; this.tx = 0; this.ty = 0;
+    this.hover = 0; this.done = null;
     this.tick = this.tick.bind(this);
     this.raf = requestAnimationFrame(this.tick);
   }
 
-  Cat.prototype.leg = function (parent, L) {
-    var g = el('g', {}, parent);
-    var col = L.far ? SUIT_D : SUIT;
-    return {
-      L: L,
-      path: el('path', { fill: 'none', stroke: col, 'stroke-width': 4.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g),
-      cuff: el('path', { fill: 'none', stroke: L.far ? '#c98a1a' : '#ffb547', 'stroke-width': 1.1 }, g),
-      boot: el('ellipse', { rx: 3.4, ry: 2.1, fill: L.far ? '#11141c' : BOOT }, g)
-    };
+  Flyer.prototype.carry = function (color) {
+    this.bulb.style.color = color || '';
+    this.bulb.classList.toggle('is-empty', !color);
   };
 
-  Cat.prototype.walkTo = function (x) {
+  Flyer.prototype.flyTo = function (x, y) {
     var self = this;
-    return new Promise(function (res) { self.target = x; self.done = res; });
+    this.tx = x; this.ty = y;
+    return new Promise(function (res) { self.done = res; });
   };
 
-  Cat.prototype.tick = function (now) {
-    var dt = Math.min(0.05, (now - (this.t || now)) / 1000);
+  Flyer.prototype.tick = function (now) {
+    var dt = Math.min(0.04, (now - (this.t || now)) / 1000);
     this.t = now;
-    var K = this.K, moving = this.target !== null;
-    if (moving) {
-      var dx = this.target - this.x;
-      if (Math.abs(dx) < 1.5) { moving = false; this.x = this.target; this.target = null; var d = this.done; this.done = null; d && d(); }
-      else this.dir = dx > 0 ? 1 : -1;
-    }
-    this.amp += ((moving ? 1 : 0) - this.amp) * Math.min(1, dt * 9);
-    if (moving) {
-      var step = Math.min(Math.abs(this.target - this.x), this.v * this.amp * dt + 0.2);
-      this.x += this.dir * step;
-    }
-    this.p = (this.p + (dt / this.T) * this.amp) % 1;
-    this.reach += (this.reachTo - this.reach) * Math.min(1, dt * 10);
-
-    var dir = this.dir, x0 = this.x, self = this;
-    function gnd(lx) { return wireY(x0 + dir * K * lx) / K; }
-    var bodyY = (gnd(HIP[0]) + gnd(SHO[0])) / 2;
-    var bob = -0.9 * Math.abs(Math.sin(this.p * Math.PI * 2)) * this.amp;
-    var tilt = Math.atan2(gnd(SHO[0]) - gnd(HIP[0]), SHO[0] - HIP[0]) * 57.3;
-    this.root.setAttribute('transform', 'translate(' + x0.toFixed(1) + ' 0) scale(' + (dir * K).toFixed(3) + ' ' + K.toFixed(3) + ')');
-    var bt = 'translate(0 ' + (bodyY + bob).toFixed(2) + ') rotate(' + tilt.toFixed(1) + ')';
-    this.body.setAttribute('transform', bt);
-    this.tail.setAttribute('transform', bt + ' rotate(' + (Math.sin(now / 420) * 9).toFixed(1) + ' -14 -20)');
-    this.head.setAttribute('transform', bt + ' translate(0 ' + (-bob * 0.4).toFixed(2) + ') rotate(' + (this.reach * 26).toFixed(1) + ' 14 -23)');
-
-    [this.legs, this.near].forEach(function (set) {
-      set.forEach(function (lg) {
-        if (!lg) return;
-        var L = lg.L, ph = (self.p + L.ph) % 1, fx, lift;
-        if (ph < STANCE) { fx = STRIDE * (0.5 - ph / STANCE); lift = 0; }
-        else { var u = (ph - STANCE) / (1 - STANCE), e = u * u * (3 - 2 * u); fx = STRIDE * (-0.5 + e); lift = 4.5 * Math.sin(Math.PI * u); }
-        fx = L.hip[0] + (L.front ? 1 : 0) + fx * self.amp;
-        var fy = gnd(fx) - lift * self.amp - 1.6;
-        var hx = L.hip[0], hy = L.hip[1] + bodyY + bob;
-        var vx = fx - hx, vy = fy - hy, dd = Math.sqrt(vx * vx + vy * vy);
-        dd = Math.max(2, Math.min(L1 + L2 - 0.05, dd));
-        var a = Math.acos((L1 * L1 + dd * dd - L2 * L2) / (2 * L1 * dd)), base = Math.atan2(vy, vx);
-        var ang = L.front ? base - a * 0.6 : base + a;
-        var kx = hx + L1 * Math.cos(ang), ky = hy + L1 * Math.sin(ang);
-        var fx2 = kx + L2 * ((fx - kx) / Math.hypot(fx - kx, fy - ky)), fy2 = ky + L2 * ((fy - ky) / Math.hypot(fx - kx, fy - ky));
-        lg.path.setAttribute('d', 'M' + hx.toFixed(2) + ' ' + hy.toFixed(2) + ' L' + kx.toFixed(2) + ' ' + ky.toFixed(2) + ' L' + fx2.toFixed(2) + ' ' + fy2.toFixed(2));
-        var cx = kx + (fx2 - kx) * 0.72, cy = ky + (fy2 - ky) * 0.72;
-        lg.cuff.setAttribute('d', 'M' + (cx - 2.6).toFixed(2) + ' ' + cy.toFixed(2) + ' h5.2');
-        lg.boot.setAttribute('cx', (fx2 + 1.4).toFixed(2));
-        lg.boot.setAttribute('cy', (fy2 + 0.4).toFixed(2));
-      });
-    });
+    var dx = this.tx - this.x, dy = this.ty - this.y;
+    var kk = 26, cc = 10.2;
+    this.vx += (kk * dx - cc * this.vx) * dt;
+    this.vy += (kk * dy - cc * this.vy) * dt;
+    var sp = Math.hypot(this.vx, this.vy), max = 700;
+    if (sp > max) { this.vx *= max / sp; this.vy *= max / sp; }
+    this.x += this.vx * dt; this.y += this.vy * dt;
+    if (Math.abs(this.vx) > 25) this.dir = this.vx > 0 ? 1 : -1;
+    var near = Math.hypot(dx, dy) < 5 && sp < 50;
+    this.hover += ((near ? 1 : 0) - this.hover) * Math.min(1, dt * 6);
+    if (near && this.done) { var d = this.done; this.done = null; d(); }
+    var tilt = Math.max(-16, Math.min(16, this.vx * 0.035));
+    var bob = Math.sin(now / 260) * 1.6 * (1 - this.hover * 0.7);
+    this.el.style.transform = 'translate(' + this.x.toFixed(1) + 'px,' + (this.y + bob).toFixed(1) + 'px)';
+    this.inner.style.transform = 'rotate(' + tilt.toFixed(1) + 'deg) scaleX(' + this.dir + ')';
     this.raf = requestAnimationFrame(this.tick);
   };
 
-  Cat.prototype.remove = function () {
+  Flyer.prototype.remove = function () {
     cancelAnimationFrame(this.raf);
-    this.root.ownerSVGElement.remove();
+    this.el.remove();
   };
 
-  // рот кота (у світових px) ≈ x + dir * 30K; ставимо його над лампочкою
-  function standAt(b, dir) { return b.x - dir * 27 * cat.K; }
+  function glassPos(b) { return [b.x, SAG + 9.7 * S]; }
 
   function callCat() {
     if (catBusy) return;
@@ -286,10 +201,12 @@
     }
     var first = bulbs.filter(function (b) { return b.broken; })[0];
     var fromLeft = first.x < builtW / 2;
-    wait(900).then(function () {
+    wait(700).then(function () {
       if (g0 !== gen) throw new Error('rebuilt');
-      cat = new Cat();
-      cat.x = fromLeft ? -40 * cat.K : builtW + 40 * cat.K;
+      cat = new Flyer();
+      cat.x = fromLeft ? -70 * S : builtW + 70 * S;
+      cat.y = 90 * S;
+      cat.tx = cat.x; cat.ty = cat.y;
       cat.dir = fromLeft ? 1 : -1;
       return loop(g0);
     }).catch(function () {}).then(function () {
@@ -302,22 +219,22 @@
     var todo = bulbs.filter(function (b) { return b.broken; });
     if (!todo.length) {
       var exitLeft = cat.x < builtW / 2;
-      return cat.walkTo(exitLeft ? -45 * cat.K : builtW + 45 * cat.K);
+      cat.carry(null);
+      return cat.flyTo(exitLeft ? -160 * S : builtW + 160 * S, 150 * S).catch(function () {});
     }
     todo.sort(function (a, b) { return Math.abs(a.x - cat.x) - Math.abs(b.x - cat.x); });
-    var b = todo[0];
-    var dir = b.x >= cat.x ? 1 : -1;
-    cat.carry.setAttribute('fill', b.color);
-    cat.carry.style.opacity = 1;
-    return cat.walkTo(standAt(b, dir))
-      .then(function () { cat.reachTo = 1; return wait(420); })
+    var b = todo[0], p = glassPos(b);
+    cat.carry(b.color);
+    return cat.flyTo(p[0], p[1] + 34 * S)
+      .then(function () { return cat.flyTo(p[0], p[1]); })
+      .then(function () { return wait(250); })
       .then(function () {
         if (g0 !== gen) throw new Error('rebuilt');
         fix(b);
-        cat.carry.style.opacity = 0;
-        return wait(300);
+        cat.carry(null);
+        return wait(450);
       })
-      .then(function () { cat.reachTo = 0; return wait(300); })
+      .then(function () { return cat.flyTo(p[0], p[1] + 26 * S); })
       .then(function () { return loop(g0); });
   }
 
