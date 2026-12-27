@@ -178,6 +178,7 @@
     if (e.touches.length !== 1) return;
     var t = e.target;
     if (t.closest && t.closest('input, textarea, select, video, [data-noswipe]')) return;
+    if (window.FS_SNOW_ZONE && window.FS_SNOW_ZONE(e.touches[0].clientY)) return;
     var open = menu.classList.contains('is-open');
     if (!open && scrollsSideways(t)) return;
     sw = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now(), open: open };
@@ -436,6 +437,7 @@
   function flyby(f) {
     var d = document.createElement('div');
     d.className = 'flyby'; d.setAttribute('aria-hidden', 'true');
+    if (window.FS_GIFT) d.innerHTML = '<span class="flyby__gift">' + window.FS_GIFT + '</span>';
     var r = f.getBoundingClientRect();
     d.style.top = Math.max(70, Math.min(window.innerHeight - 160, r.top + r.height * .25)) + 'px';
     document.body.appendChild(d);

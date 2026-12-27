@@ -1,0 +1,110 @@
+/* Новорічне оформлення: гірлянда, кіт, сніг, подарунок, святковий рядок.
+   Вмикається класом .xmas на <html> (js/xmas.js), прибирається видаленням двох файлів. */
+
+.xmas-only { display: none; }
+html.xmas .xmas-only { display: flex; }
+
+/* --- гірлянда під верхньою панеллю --- */
+
+.garland {
+  position: absolute; left: 0; right: 0; top: 100%; z-index: 5;
+  height: 26px; pointer-events: none;
+}
+.garland svg { display: block; width: 100%; height: 26px; overflow: visible; }
+.garland__wire { fill: none; stroke: #2a3448; stroke-width: 1.2; }
+.bulb { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.bulb__hit { fill: transparent; }
+.bulb__cap { fill: #3a4459; }
+.bulb__glass, .bulb__halo {
+  animation: gate var(--gp, 2.8s) linear infinite;
+  animation-delay: calc(var(--i) * 90ms);
+}
+.bulb__halo { opacity: .12; animation-name: gate-halo; }
+.bulb__shard { fill: #4a5468; opacity: 0; }
+
+/* хвиля, як вогні воріт на старті */
+@keyframes gate {
+  0%, 9% { opacity: 1; }
+  32%, 100% { opacity: .45; }
+}
+@keyframes gate-halo {
+  0%, 9% { opacity: .95; }
+  32%, 100% { opacity: .12; }
+}
+
+.bulb.is-broken .bulb__glass,
+.bulb.is-broken .bulb__halo { animation: none; opacity: 0; }
+.bulb.is-broken .bulb__shard { opacity: 1; }
+.bulb.is-broken { cursor: default; }
+
+.bulb.is-fixed .bulb__glass { animation: bulb-on .7s steps(1) both; }
+.bulb.is-fixed .bulb__halo { animation: bulb-on-halo .7s steps(1) both; }
+@keyframes bulb-on { 0% { opacity: 0; } 20% { opacity: 1; } 35% { opacity: .2; } 55%, 100% { opacity: 1; } }
+@keyframes bulb-on-halo { 0% { opacity: 0; } 20% { opacity: .9; } 35% { opacity: 0; } 55%, 100% { opacity: .95; } }
+
+.garland__bit {
+  position: absolute; width: 4px; height: 3px; border-radius: 1px;
+  pointer-events: none;
+}
+.garland__pop {
+  position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%;
+  pointer-events: none; animation: pop .35s ease-out both;
+}
+@keyframes pop { from { transform: scale(.3); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+
+/* --- кіт-електрик --- */
+
+.cat {
+  position: absolute; left: 0; top: -21px; width: 40px; height: 26px;
+  pointer-events: none; will-change: transform;
+}
+.cat svg { display: block; width: 40px; height: 26px; overflow: visible; filter: drop-shadow(0 0 3px rgba(47, 217, 255, .45)); }
+.cat.is-left svg { transform: scaleX(-1); }
+.cat__body { fill: #141b2a; stroke: var(--led); stroke-width: 1.1; stroke-linejoin: round; }
+.cat__eye { fill: var(--go); }
+.cat__leg { stroke: var(--led); stroke-width: 2; stroke-linecap: round; transform-box: fill-box; transform-origin: 50% 0; }
+.cat.is-walking .cat__leg { animation: paw .36s ease-in-out infinite alternate; }
+.cat.is-walking .cat__leg--b { animation-delay: -.18s; }
+.cat__tail { fill: none; stroke: var(--led); stroke-width: 1.6; stroke-linecap: round; transform-box: fill-box; transform-origin: 100% 100%; animation: tail 1.6s ease-in-out infinite alternate; }
+.cat__head { transform-box: view-box; transform-origin: 30px 14px; transition: transform .25s var(--ease); }
+.cat.is-reach .cat__head { transform: rotate(14deg) translateY(2px); }
+.cat__new { transition: opacity .2s; }
+.cat.is-empty .cat__new { opacity: 0; }
+@keyframes paw { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+@keyframes tail { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+
+/* --- сніг --- */
+
+.snow { position: fixed; inset: 0; z-index: 15; width: 100%; height: 100%; pointer-events: none; }
+
+/* --- подарунок під дроном після заявки --- */
+
+.flyby__gift {
+  position: absolute; left: 53px; top: 74px; width: 30px; height: 52px;
+  transform-origin: 50% 0; animation: gift-sway 1.3s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 6px rgba(255, 59, 141, .55));
+}
+.flyby__gift svg { display: block; width: 30px; height: 52px; }
+@keyframes gift-sway { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+
+/* --- святковий рядок на головній --- */
+
+.ny {
+  align-items: center; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap;
+  margin: 0 0 64px; padding: 14px 14px 14px 22px;
+  border: 1px solid var(--line); border-radius: var(--r);
+  background: linear-gradient(90deg, rgba(255, 59, 141, .09), rgba(47, 217, 255, .05) 70%), var(--bg-2);
+}
+.ny p { margin: 0; font: 500 clamp(15px, 2vw, 18px)/1.35 var(--head); }
+.ny b { font-weight: 700; color: var(--led-2); text-shadow: 0 0 14px rgba(255, 59, 141, .6); margin-right: .35em; }
+.ny .btn { margin: 0; min-height: 44px; padding: 0 20px; font-size: 14px; }
+@media (max-width: 560px) {
+  .ny { padding: 16px; }
+  .ny .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb__glass { animation: none; opacity: 1; }
+  .bulb__halo { animation: none; opacity: .6; }
+  .flyby__gift { animation: none; }
+}
