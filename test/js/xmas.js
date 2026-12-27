@@ -125,25 +125,35 @@
 
   var cat = null, catBusy = false;
   var BULB_D = 'M-2.6 4.4 C-5.2 7.5 -4.6 13 0 15 C4.6 13 5.2 7.5 2.6 4.4 Z';
-  var GLASS = [0.886, 0.095];   // де в лапі кота на фото стоїть цоколь лампочки (частки ширини й висоти)
+  // точки на фото кота (частки ширини й висоти): цоколь лампочки в лапі, лікоть лапи, центр тулуба
+  var GLASS = [0.821, 0.109], ELBOW = [0.841, 0.361], MID = 0.463, ASPECT = 1130 / 1511;
 
   function Flyer() {
-    var k = S / 1.9, Hc = 115 * k, catW = Hc * 141 / 200, box = catW * 1.75;
+    var k = S / 1.9, Hc = 120 * k, catW = Hc * ASPECT, box = Hc * 1.23;
     var cl = -GLASS[0] * catW, ct = -GLASS[1] * Hc;
     var wrap = document.createElement('div');
     wrap.className = 'flycat';
     wrap.innerHTML =
       '<div class="flycat__in">' +
-        '<i class="flycat__drone" style="left:' + (cl + catW * 0.5 - box / 2).toFixed(1) + 'px;top:' + (ct + Hc - box * 0.43).toFixed(1) + 'px;width:' + box.toFixed(1) + 'px;height:' + box.toFixed(1) + 'px"></i>' +
-        '<img class="flycat__cat" src="img/drone/cat.webp" alt="" style="left:' + cl.toFixed(1) + 'px;top:' + ct.toFixed(1) + 'px;width:' + catW.toFixed(1) + 'px;height:' + Hc.toFixed(1) + 'px">' +
-        '<svg class="flycat__bulb" width="1" height="1"><g transform="scale(' + S + ' ' + (-S) + ') translate(0 -9.7)">' +
-          '<circle cx="0" cy="10" r="11" class="flycat__halo"/><path d="' + BULB_D + '"/></g></svg>' +
+        '<i class="flycat__drone" style="left:' + (cl + catW * MID - box / 2).toFixed(1) + 'px;top:' + (ct + Hc - box * 0.43).toFixed(1) + 'px;width:' + box.toFixed(1) + 'px;height:' + box.toFixed(1) + 'px"></i>' +
+        '<div class="flycat__body" style="left:' + cl.toFixed(1) + 'px;top:' + ct.toFixed(1) + 'px;width:' + catW.toFixed(1) + 'px;height:' + Hc.toFixed(1) + 'px;transform-origin:' + (MID * 100) + '% 96%">' +
+          '<img src="img/drone/cat-base.webp" alt="">' +
+          '<div class="flycat__arm" style="transform-origin:' + (ELBOW[0] * 100).toFixed(1) + '% ' + (ELBOW[1] * 100).toFixed(1) + '%">' +
+            '<img src="img/drone/cat-arm.webp" alt="">' +
+            '<svg class="flycat__bulb" width="1" height="1" style="left:' + (GLASS[0] * 100) + '%;top:' + (GLASS[1] * 100) + '%"><g transform="scale(' + S + ' ' + (-S) + ') translate(0 -9.7)">' +
+              '<circle cx="0" cy="10" r="11" class="flycat__halo"/><path d="' + BULB_D + '"/></g></svg>' +
+          '</div>' +
+        '</div>' +
       '</div>';
     garland.appendChild(wrap);
     this.el = wrap; this.inner = wrap.firstChild;
+    this.body = wrap.querySelector('.flycat__body');
+    this.arm = wrap.querySelector('.flycat__arm');
     this.bulb = wrap.querySelector('.flycat__bulb');
     this.x = 0; this.y = 0; this.vx = 0; this.vy = 0; this.dir = 1; this.t = 0; this.tx = 0; this.ty = 0;
     this.hover = 0; this.done = null;
+    // тулуб — маятник, що балансує проти нахилу дрона; лапа — своя пружина
+    this.sw = 0; this.swv = 0; this.ar = 0; this.arv = 0; this.armTo = 0; this.twist = 0; this.ptilt = 0;
     this.tick = this.tick.bind(this);
     this.raf = requestAnimationFrame(this.tick);
   }
@@ -151,6 +161,7 @@
   Flyer.prototype.carry = function (color) {
     this.bulb.style.color = color || '';
     this.bulb.classList.toggle('is-empty', !color);
+    this.armTo = color ? 0 : 32;
   };
 
   Flyer.prototype.flyTo = function (x, y) {
@@ -177,6 +188,19 @@
     var bob = Math.sin(now / 260) * 1.6 * (1 - this.hover * 0.7);
     this.el.style.transform = 'translate(' + this.x.toFixed(1) + 'px,' + (this.y + bob).toFixed(1) + 'px)';
     this.inner.style.transform = 'rotate(' + tilt.toFixed(1) + 'deg) scaleX(' + this.dir + ')';
+
+    // тулуб: відстає від нахилу дрона й гасить його, трохи пружинить на гойданні
+    var dTilt = (tilt - this.ptilt) / Math.max(dt, 0.001); this.ptilt = tilt;
+    var swT = -tilt * 0.55 * this.dir;
+    this.swv += (60 * (swT - this.sw) - 7 * this.swv - dTilt * 0.25 * this.dir) * dt;
+    this.sw += this.swv * dt;
+    var sq = 1 + Math.cos(now / 260) * 0.012 * (1 - this.hover * 0.6);
+    this.body.style.transform = 'rotate(' + Math.max(-12, Math.min(12, this.sw)).toFixed(2) + 'deg) scale(' + (2 - sq).toFixed(4) + ',' + sq.toFixed(4) + ')';
+    // лапа: піднята з лампочкою, опущена без неї; у польоті трохи помахує для рівноваги
+    var armT = this.armTo + Math.sin(now / 340) * 4 * (1 - this.hover) + this.twist * Math.sin(now / 45) * 7;
+    this.arv += (90 * (armT - this.ar) - 12 * this.arv) * dt;
+    this.ar += this.arv * dt;
+    this.arm.style.transform = 'rotate(' + this.ar.toFixed(2) + 'deg)';
     this.raf = requestAnimationFrame(this.tick);
   };
 
@@ -227,9 +251,10 @@
     cat.carry(b.color);
     return cat.flyTo(p[0], p[1] + 34 * S)
       .then(function () { return cat.flyTo(p[0], p[1]); })
-      .then(function () { return wait(250); })
+      .then(function () { cat.twist = 1; return wait(420); })
       .then(function () {
         if (g0 !== gen) throw new Error('rebuilt');
+        cat.twist = 0;
         fix(b);
         cat.carry(null);
         return wait(450);

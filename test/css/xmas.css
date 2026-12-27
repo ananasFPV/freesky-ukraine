@@ -60,7 +60,8 @@ html.xmas .xmas-only { display: flex; }
 
 .flycat { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; will-change: transform; }
 .flycat__in { position: absolute; left: 0; top: 0; width: 0; height: 0; }
-.flycat__cat { position: absolute; max-width: none; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .5)); }
+.flycat__body { position: absolute; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .5)); }
+.flycat__body img, .flycat__arm { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; }
 .flycat__drone {
   position: absolute; display: block;
   background: url(../img/drone/hover.webp) 0 0 / 1600% 100% no-repeat;
