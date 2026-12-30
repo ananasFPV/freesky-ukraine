@@ -269,6 +269,52 @@
     b.g.classList.remove('is-broken');
     b.g.classList.add('is-fixed');
     setTimeout(function () { b.g.classList.remove('is-fixed'); }, 800);
+    countFix(b);
+  }
+
+  // ---------- спільний лічильник полагоджених лампочок (Apps Script, одне число для всіх) ----------
+
+  var BULB_API = 'https://script.google.com/macros/s/AKfycbzm0ttPBx_XmIThJE0RXWSoZHo1PlUi3-tTCZ6CwJgCKGoufMEyHUoWSu8OceVlD0kNww/exec';
+  var bulbTotal = null;
+
+  function bulbWord(n) {
+    if (document.documentElement.lang === 'en') return n === 1 ? 'bulb' : 'bulbs';
+    var d = n % 10, h = n % 100;
+    if (d === 1 && h !== 11) return 'лампочку';
+    if (d >= 2 && d <= 4 && (h < 12 || h > 14)) return 'лампочки';
+    return 'лампочок';
+  }
+  function showTotal() {
+    if (bulbTotal === null) return;
+    document.querySelectorAll('.bulbs').forEach(function (box) {
+      box.querySelector('.bulbs__n').textContent = bulbTotal.toLocaleString('uk-UA');
+      box.querySelector('.bulbs__w').textContent = bulbWord(bulbTotal);
+      box.hidden = false;
+    });
+  }
+  function setTotal(n) {
+    n = Number(n);
+    if (!isFinite(n)) return;
+    if (bulbTotal === null || n > bulbTotal) bulbTotal = n;
+    showTotal();
+  }
+  new MutationObserver(showTotal).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+  fetch(BULB_API + '?bulbs=1').then(function (r) { return r.json(); })
+    .then(function (d) { if (d && d.ok) setTotal(d.bulbs); }).catch(function () {});
+
+  function countFix(b) {
+    if (bulbTotal !== null) setTotal(bulbTotal + 1);
+    var plus = document.createElement('i');
+    plus.className = 'garland__plus';
+    plus.textContent = '+1';
+    plus.style.left = (b.x + 14 * S) + 'px'; plus.style.top = (b.y - 2 * S) + 'px';
+    plus.style.color = b.color;
+    garland.appendChild(plus);
+    setTimeout(function () { plus.remove(); }, 1300);
+    fetch(BULB_API, { method: 'POST', body: new URLSearchParams({ type: 'bulb' }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.ok) setTotal(d.bulbs); }).catch(function () {});
   }
 
   build();

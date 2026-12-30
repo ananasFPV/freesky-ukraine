@@ -86,6 +86,17 @@ html.xmas .xmas-only { display: flex; }
 .flyby__gift svg { display: block; width: 30px; height: 52px; }
 @keyframes gift-sway { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
 
+/* --- «+1» над полагодженою лампочкою і лічильник --- */
+.garland__plus {
+  position: absolute; transform: translateX(-50%); pointer-events: none;
+  font: 700 13px var(--mono); text-shadow: 0 0 8px currentColor;
+  animation: plus-up 1.2s ease-out both;
+}
+@keyframes plus-up { from { opacity: 0; transform: translate(-50%, 6px); } 20% { opacity: 1; } to { opacity: 0; transform: translate(-50%, -18px); } }
+.bulbs { display: block; margin-top: 4px; font: 400 13px/1.4 "Inter", sans-serif; color: var(--dim); }
+.bulbs[hidden] { display: none; }
+.ny .bulbs__n { font: 500 13px var(--mono); color: var(--go); text-shadow: none; margin: 0; }
+
 /* --- святковий рядок на головній --- */
 
 .ny {

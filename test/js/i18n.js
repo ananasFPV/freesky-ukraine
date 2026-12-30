@@ -62,6 +62,7 @@ window.FS_I18N = {
     'cta.sticky': 'Book a free trial',
     'ny.text': '<b>Happy New Year!</b> Your first lesson is free',
     'ny.btn': 'Book now',
+    'ny.cat': 'Our builder cat has already fixed',
     'menu.open': 'Menu',
     'tick.w1': 'Learn',
     'tick.w2': 'Explore',
